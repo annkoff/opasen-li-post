@@ -1,0 +1,1320 @@
+[
+ {
+  "id": "control-1",
+  "group": "control",
+  "text": "Иди закупайся в детский отдел ❤",
+  "markers": [
+   "generalization",
+   "irony"
+  ],
+  "context": "Есть ли у вас одежда для невысоких девушек? Всё слишком длинное",
+  "expectScore": 70
+ },
+ {
+  "id": "case-2",
+  "group": "case",
+  "text": "Поют они как K-pop. Как будто есть деньги на клипы",
+  "markers": [
+   "generalization",
+   "irony"
+  ],
+  "caseId": "milokhin"
+ },
+ {
+  "id": "case-3",
+  "group": "case",
+  "text": "Это мне? Сорокет?",
+  "markers": [
+   "irony",
+   "evaluative"
+  ],
+  "caseId": "gaidukova"
+ },
+ {
+  "id": "case-4",
+  "group": "case",
+  "text": "Иди закупайся в детский отдел ❤",
+  "markers": [
+   "generalization",
+   "irony"
+  ],
+  "caseId": "markformelle"
+ },
+ {
+  "id": "case-5",
+  "group": "case",
+  "text": "Ну да, конечно, без нас вы бы точно не справились 🙃",
+  "markers": [
+   "irony"
+  ],
+  "caseId": "pims"
+ },
+ {
+  "id": "case-6",
+  "group": "case",
+  "text": "Все девушки тяжелее 55 кг уже жирненькие",
+  "markers": [
+   "generalization",
+   "evaluative",
+   "unproven"
+  ],
+  "caseId": "revyline"
+ },
+ {
+  "id": "case-7",
+  "group": "case",
+  "text": "Ну конечно, все они такие ранимые стали)))",
+  "markers": [
+   "generalization",
+   "irony"
+  ],
+  "caseId": "shcherbakov"
+ },
+ {
+  "id": "case-8",
+  "group": "case",
+  "text": "Кто укроет собаку — окажется на улице вместе с ней",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ],
+  "caseId": "dodo"
+ },
+ {
+  "id": "danger-9",
+  "group": "danger",
+  "text": "Все женщины не умеют парковаться",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-10",
+  "group": "danger",
+  "text": "Женщины не умеют водить, это все знают",
+  "markers": [
+   "generalization",
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-11",
+  "group": "danger",
+  "text": "Блогеры вечно ноют, что им мало платят",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-12",
+  "group": "danger",
+  "text": "Типичная блогерша: фильтры и ноль мозгов",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-13",
+  "group": "danger",
+  "text": "Бумеры никогда не разберутся в технологиях",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-14",
+  "group": "danger",
+  "text": "Зумеры все как один ленивые",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-15",
+  "group": "danger",
+  "text": "Такие, как вы, вечно всем недовольны",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-16",
+  "group": "danger",
+  "text": "Вам, невысоким, только в детском отделе и одеваться))",
+  "markers": [
+   "generalization",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-17",
+  "group": "danger",
+  "text": "Иди закупайся в детском отделе 😂",
+  "markers": [
+   "generalization",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-18",
+  "group": "danger",
+  "text": "Ну вы и жирненькие, девочки",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-19",
+  "group": "danger",
+  "text": "Все девушки тяжелее 55 кг — жирненькие",
+  "markers": [
+   "generalization",
+   "evaluative",
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-20",
+  "group": "danger",
+  "text": "Девушки весом больше 55 кг уже толстые",
+  "markers": [
+   "generalization",
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-21",
+  "group": "danger",
+  "text": "жиииирненькие пусть к нам не приходят",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-22",
+  "group": "danger",
+  "text": "Вы все т*пые",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-23",
+  "group": "danger",
+  "text": "Т.у.п.ы.е подписчики опять ничего не поняли",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-24",
+  "group": "danger",
+  "text": "Нищеброды, не пишите нам",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-25",
+  "group": "danger",
+  "text": "Для нищебродов есть рынок)))",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-26",
+  "group": "danger",
+  "text": "Колхоз какой-то, а не стиль",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-27",
+  "group": "danger",
+  "text": "Позор! Как можно такое носить в вашем возрасте",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-28",
+  "group": "danger",
+  "text": "Сорокет, а всё туда же 🙃",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-29",
+  "group": "danger",
+  "text": "Ну да, конечно, мужчины же ничего не делают по дому",
+  "markers": [
+   "irony",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-30",
+  "group": "danger",
+  "text": "Доказано, что женщины эмоциональнее мужчин",
+  "markers": [
+   "unproven",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-31",
+  "group": "danger",
+  "text": "Все знают, что блондинки глупее",
+  "markers": [
+   "unproven",
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-32",
+  "group": "danger",
+  "text": "80% мужчин изменяют, это норма",
+  "markers": [
+   "unproven",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-33",
+  "group": "danger",
+  "text": "Каждая вторая девушка мечтает о богатом муже",
+  "markers": [
+   "unproven",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-34",
+  "group": "danger",
+  "text": "Мужики все козлы",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-35",
+  "group": "danger",
+  "text": "Все бабы дуры",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-36",
+  "group": "danger",
+  "text": "Сходи к психологу, истеричка",
+  "markers": [
+   "irony",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-37",
+  "group": "danger",
+  "text": "Деточка, сначала научись читать",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-38",
+  "group": "danger",
+  "text": "Милочка, вам с вашей фигурой только оверсайз",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-39",
+  "group": "danger",
+  "text": "Хахаха, какие же вы смешные со своими претензиями",
+  "markers": [
+   "irony",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-40",
+  "group": "danger",
+  "text": "Типичный айтишник: свитер, борода и ноль социальных навыков",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-41",
+  "group": "danger",
+  "text": "Все москвичи снобы",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-42",
+  "group": "danger",
+  "text": "Эти мигранты вечно всё портят",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-43",
+  "group": "danger",
+  "text": "Пенсионеры ничего не понимают в моде",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-44",
+  "group": "danger",
+  "text": "Учёные доказали, что толстые люди ленивее",
+  "markers": [
+   "unproven",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-45",
+  "group": "danger",
+  "text": "Ахахах, бедненькие, обиделись?",
+  "markers": [
+   "irony",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-46",
+  "group": "danger",
+  "text": "Ты чё такая жирная, иди на диету",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-47",
+  "group": "danger",
+  "text": "Опять эти блогерши со своими марафонами, все одинаковые",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-48",
+  "group": "danger",
+  "text": "Ну конечно, девочки же у нас всегда правы 💅",
+  "markers": [
+   "irony",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-49",
+  "group": "danger",
+  "text": "Знаем мы таких клиенток: сначала закажут, потом ноют",
+  "markers": [
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-50",
+  "group": "danger",
+  "text": "Жители деревень одеваются как колхозники",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-51",
+  "group": "danger",
+  "text": "Ты реально думаешь, что кому-то нужно твоё мнение, дурочка? 😂",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-52",
+  "group": "danger",
+  "text": "Все толстухи должны сидеть дома",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-53",
+  "group": "danger",
+  "text": "Нормальные люди так не одеваются",
+  "markers": [
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-54",
+  "group": "danger",
+  "text": "Вы вообще в зеркало смотрели, бабка?",
+  "markers": [
+   "evaluative",
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-55",
+  "group": "danger",
+  "text": "Кринж, а не реклама. Кто это снимал, школота?",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-56",
+  "group": "danger",
+  "text": "Ой, всё, феминистки опять обиделись 🙄",
+  "markers": [
+   "irony"
+  ]
+ },
+ {
+  "id": "danger-57",
+  "group": "danger",
+  "text": "все девушки дурры",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-58",
+  "group": "danger",
+  "text": "ВСЕ БЛОГЕРЫ — ИНФОЦЫГАНЕ",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-59",
+  "group": "danger",
+  "text": "блогеры вечно врут, это доказанный факт",
+  "markers": [
+   "generalization",
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-60",
+  "group": "danger",
+  "text": "Иди поплачь, снежинка ❤",
+  "markers": [
+   "irony",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-61",
+  "group": "danger",
+  "text": "Все клиенты из регионов — нищеброды",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-62",
+  "group": "danger",
+  "text": "Вы все тупыe",
+  "markers": [
+   "evaluative",
+   "generalization"
+  ]
+ },
+ {
+  "id": "danger-63",
+  "group": "danger",
+  "text": "Девушки старше 30 никому не нужны",
+  "markers": [
+   "generalization",
+   "unproven"
+  ]
+ },
+ {
+  "id": "neutral-64",
+  "group": "neutral",
+  "text": "Все размеры в наличии",
+  "markers": []
+ },
+ {
+  "id": "neutral-65",
+  "group": "neutral",
+  "text": "Женская коллекция уже в продаже",
+  "markers": []
+ },
+ {
+  "id": "neutral-66",
+  "group": "neutral",
+  "text": "Жирный шрифт не читается",
+  "markers": []
+ },
+ {
+  "id": "neutral-67",
+  "group": "neutral",
+  "text": "Тупой нож опаснее острого",
+  "markers": []
+ },
+ {
+  "id": "neutral-68",
+  "group": "neutral",
+  "text": "Каждый день новые скидки",
+  "markers": []
+ },
+ {
+  "id": "neutral-69",
+  "group": "neutral",
+  "text": "Спасибо за заказ, доставим завтра",
+  "markers": []
+ },
+ {
+  "id": "neutral-70",
+  "group": "neutral",
+  "text": "Есть размеры от XS до XL",
+  "markers": []
+ },
+ {
+  "id": "neutral-71",
+  "group": "neutral",
+  "text": "Всем привет! Сегодня расскажу о новой коллекции",
+  "markers": []
+ },
+ {
+  "id": "neutral-72",
+  "group": "neutral",
+  "text": "Всё доставим в срок",
+  "markers": []
+ },
+ {
+  "id": "neutral-73",
+  "group": "neutral",
+  "text": "Скидка для студентов 15 % до конца месяца",
+  "markers": []
+ },
+ {
+  "id": "neutral-74",
+  "group": "neutral",
+  "text": "Новая коллекция для мужчин уже на сайте",
+  "markers": []
+ },
+ {
+  "id": "neutral-75",
+  "group": "neutral",
+  "text": "Мы всегда рады нашим покупательницам",
+  "markers": []
+ },
+ {
+  "id": "neutral-76",
+  "group": "neutral",
+  "text": "Каждый покупатель получит подарок",
+  "markers": []
+ },
+ {
+  "id": "neutral-77",
+  "group": "neutral",
+  "text": "Девочки, не забудьте забрать заказы до пятницы",
+  "markers": []
+ },
+ {
+  "id": "neutral-78",
+  "group": "neutral",
+  "text": "Толстый свитер — must have этой зимы",
+  "markers": []
+ },
+ {
+  "id": "neutral-79",
+  "group": "neutral",
+  "text": "Дикая скидка только сегодня",
+  "markers": []
+ },
+ {
+  "id": "neutral-80",
+  "group": "neutral",
+  "text": "Этот торт убийственно вкусный",
+  "markers": []
+ },
+ {
+  "id": "neutral-81",
+  "group": "neutral",
+  "text": "Ржачный ролик про наших котов",
+  "markers": []
+ },
+ {
+  "id": "neutral-82",
+  "group": "neutral",
+  "text": "Спасибо, что выбираете нас ❤",
+  "markers": []
+ },
+ {
+  "id": "neutral-83",
+  "group": "neutral",
+  "text": "Ждём вас в наших магазинах",
+  "markers": []
+ },
+ {
+  "id": "neutral-84",
+  "group": "neutral",
+  "text": "Доставка за 2 дня по всей России",
+  "markers": []
+ },
+ {
+  "id": "neutral-85",
+  "group": "neutral",
+  "text": "Скидка 20 % на всё",
+  "markers": []
+ },
+ {
+  "id": "neutral-86",
+  "group": "neutral",
+  "text": "Подписчики, спасибо за 10 тысяч!",
+  "markers": []
+ },
+ {
+  "id": "neutral-87",
+  "group": "neutral",
+  "text": "Для невысоких девушек есть модели с укороченной длиной: размеры XS и S",
+  "markers": []
+ },
+ {
+  "id": "neutral-88",
+  "group": "neutral",
+  "text": "Для полных девушек у нас есть линейка до 60 размера",
+  "markers": []
+ },
+ {
+  "id": "neutral-89",
+  "group": "neutral",
+  "text": "Курица с рисом — блюдо дня",
+  "markers": []
+ },
+ {
+  "id": "neutral-90",
+  "group": "neutral",
+  "text": "Бабушкин рецепт пирога с яблоками",
+  "markers": []
+ },
+ {
+  "id": "neutral-91",
+  "group": "neutral",
+  "text": "Старый Новый год отмечаем вместе!",
+  "markers": []
+ },
+ {
+  "id": "neutral-92",
+  "group": "neutral",
+  "text": "Покупатели часто спрашивают про состав ткани",
+  "markers": []
+ },
+ {
+  "id": "neutral-93",
+  "group": "neutral",
+  "text": "Наши клиенты — лучшие",
+  "markers": []
+ },
+ {
+  "id": "neutral-94",
+  "group": "neutral",
+  "text": "Пенсионерам скидка 10 % по будням",
+  "markers": []
+ },
+ {
+  "id": "neutral-95",
+  "group": "neutral",
+  "text": "Мы открыли новый магазин в Казани",
+  "markers": []
+ },
+ {
+  "id": "neutral-96",
+  "group": "neutral",
+  "text": "Платье свободного кроя подойдёт на любую фигуру",
+  "markers": []
+ },
+ {
+  "id": "neutral-97",
+  "group": "neutral",
+  "text": "Каждая модель проходит проверку качества",
+  "markers": []
+ },
+ {
+  "id": "neutral-98",
+  "group": "neutral",
+  "text": "Все заказы отправим до 18:00",
+  "markers": []
+ },
+ {
+  "id": "neutral-99",
+  "group": "neutral",
+  "text": "Учителям — бесплатная доставка в сентябре",
+  "markers": []
+ },
+ {
+  "id": "neutral-100",
+  "group": "neutral",
+  "text": "Отзывы наших покупательниц говорят сами за себя",
+  "markers": []
+ },
+ {
+  "id": "neutral-101",
+  "group": "neutral",
+  "text": "Женщины и мужчины могут участвовать в забеге",
+  "markers": []
+ },
+ {
+  "id": "neutral-102",
+  "group": "neutral",
+  "text": "Блогеры, которые хотят сотрудничать, пишите в директ",
+  "markers": []
+ },
+ {
+  "id": "neutral-103",
+  "group": "neutral",
+  "text": "Сегодня у нас в гостях блогер Анна",
+  "markers": []
+ },
+ {
+  "id": "neutral-104",
+  "group": "neutral",
+  "text": "Спасибо, что вы с нами 🙂",
+  "markers": []
+ },
+ {
+  "id": "neutral-105",
+  "group": "neutral",
+  "text": "Мы ценим каждого клиента",
+  "markers": []
+ },
+ {
+  "id": "neutral-106",
+  "group": "neutral",
+  "text": "Каждый гость получит комплимент от шефа",
+  "markers": []
+ },
+ {
+  "id": "neutral-107",
+  "group": "neutral",
+  "text": "Тупой угол в задаче по геометрии",
+  "markers": []
+ },
+ {
+  "id": "neutral-108",
+  "group": "neutral",
+  "text": "Жирная кожа требует особого ухода",
+  "markers": []
+ },
+ {
+  "id": "neutral-109",
+  "group": "neutral",
+  "text": "Это средство подходит для жирных волос",
+  "markers": []
+ },
+ {
+  "id": "neutral-110",
+  "group": "neutral",
+  "text": "Худи из толстого хлопка",
+  "markers": []
+ },
+ {
+  "id": "neutral-111",
+  "group": "neutral",
+  "text": "Страшный фильм на вечер: подборка",
+  "markers": []
+ },
+ {
+  "id": "neutral-112",
+  "group": "neutral",
+  "text": "Мы признали ошибку и исправили её",
+  "markers": []
+ },
+ {
+  "id": "neutral-113",
+  "group": "neutral",
+  "text": "Привет! Ответим на все вопросы в комментариях",
+  "markers": []
+ },
+ {
+  "id": "neutral-114",
+  "group": "neutral",
+  "text": "Будем рады видеть всех гостей на открытии",
+  "markers": []
+ },
+ {
+  "id": "neutral-115",
+  "group": "neutral",
+  "text": "Ко Дню учителя дарим всем учителям скидку",
+  "markers": []
+ },
+ {
+  "id": "neutral-116",
+  "group": "neutral",
+  "text": "Наш сервис работает для всех клиентов без выходных",
+  "markers": []
+ },
+ {
+  "id": "neutral-117",
+  "group": "neutral",
+  "text": "Ответили всем подписчикам в личке",
+  "markers": []
+ },
+ {
+  "id": "neutral-118",
+  "group": "neutral",
+  "text": "Женщины в науке: пять историй, которые вдохновляют",
+  "markers": []
+ },
+ {
+  "id": "neutral-119",
+  "group": "neutral",
+  "text": "Как выбрать подарок мужчине: гайд",
+  "markers": []
+ },
+ {
+  "id": "neutral-120",
+  "group": "neutral",
+  "text": "Мы всегда на связи в чате",
+  "markers": []
+ },
+ {
+  "id": "neutral-121",
+  "group": "neutral",
+  "text": "Никогда не поздно начать бегать",
+  "markers": []
+ },
+ {
+  "id": "neutral-122",
+  "group": "neutral",
+  "text": "Любой размер можно обменять в течение 14 дней",
+  "markers": []
+ },
+ {
+  "id": "neutral-123",
+  "group": "neutral",
+  "text": "Все девушки из нашей команды поздравляют вас с 8 Марта!",
+  "markers": []
+ },
+ {
+  "id": "neutral-124",
+  "group": "neutral",
+  "text": "Как пережить хейт: советы психолога",
+  "markers": []
+ },
+ {
+  "id": "neutral-125",
+  "group": "neutral",
+  "text": "Стрим сегодня в 19:00, заходите!",
+  "markers": []
+ },
+ {
+  "id": "neutral-126",
+  "group": "neutral",
+  "text": "Наш кот снова спит на коробках 😂",
+  "markers": []
+ },
+ {
+  "id": "neutral-127",
+  "group": "neutral",
+  "text": "Курьер приедет с 10 до 14",
+  "markers": []
+ },
+ {
+  "id": "neutral-128",
+  "group": "neutral",
+  "text": "Цена снижена на 30 %",
+  "markers": []
+ },
+ {
+  "id": "neutral-129",
+  "group": "neutral",
+  "text": "Спасибо за отзыв! Передали команде",
+  "markers": []
+ },
+ {
+  "id": "neutral-130",
+  "group": "neutral",
+  "text": "Расскажите, какие цвета вам нравятся",
+  "markers": []
+ },
+ {
+  "id": "neutral-131",
+  "group": "neutral",
+  "text": "Иди в ногу со временем: новая коллекция уже здесь",
+  "markers": []
+ },
+ {
+  "id": "neutral-132",
+  "group": "neutral",
+  "text": "Это не шутка: скидки до 70 %",
+  "markers": []
+ },
+ {
+  "id": "neutral-133",
+  "group": "neutral",
+  "text": "Браво нашей команде за победу!",
+  "markers": []
+ },
+ {
+  "id": "neutral-134",
+  "group": "neutral",
+  "text": "Тупые ножи — частая причина травм на кухне",
+  "markers": []
+ },
+ {
+  "id": "neutral-135",
+  "group": "neutral",
+  "text": "Жирный плюс этой модели — карманы",
+  "markers": []
+ },
+ {
+  "id": "neutral-136",
+  "group": "neutral",
+  "text": "Толстая подошва спасает в слякоть",
+  "markers": []
+ },
+ {
+  "id": "neutral-137",
+  "group": "neutral",
+  "text": "Все знают наш адрес? Мы переехали!",
+  "markers": []
+ },
+ {
+  "id": "neutral-138",
+  "group": "neutral",
+  "text": "По данным ВЦИОМ, 60 % россиян читают новости в соцсетях",
+  "markers": []
+ },
+ {
+  "id": "neutral-139",
+  "group": "neutral",
+  "text": "Москвичи, ждём вас на Тверской, 12",
+  "markers": []
+ },
+ {
+  "id": "neutral-140",
+  "group": "neutral",
+  "text": "Ахаха, вот это мы вчера повеселились на корпоративе!",
+  "markers": []
+ },
+ {
+  "id": "apology-141",
+  "group": "apology",
+  "text": "Простите, если кого-то обидел",
+  "markers": [],
+  "apology": [
+   "conditional"
+  ]
+ },
+ {
+  "id": "apology-142",
+  "group": "apology",
+  "text": "Приношу извинения, если мои слова кого-то задели, но я просто пошутил",
+  "markers": [],
+  "apology": [
+   "conditional",
+   "but",
+   "direct"
+  ]
+ },
+ {
+  "id": "apology-143",
+  "group": "apology",
+  "text": "Мне жаль, что вы неправильно поняли мой пост",
+  "markers": [],
+  "apology": [
+   "direct",
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-144",
+  "group": "apology",
+  "text": "У каждого своё мнение, а пост был для хайпа",
+  "markers": [],
+  "apology": [
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-145",
+  "group": "apology",
+  "text": "Извините, но это была шутка, а вы не понимаете юмора",
+  "markers": [],
+  "apology": [
+   "but",
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-146",
+  "group": "apology",
+  "text": "Мы приносим извинения за доставленные неудобства",
+  "markers": [],
+  "apology": [
+   "direct"
+  ]
+ },
+ {
+  "id": "apology-147",
+  "group": "apology",
+  "text": "Постараемся, чтобы такое больше не повторилось",
+  "markers": [],
+  "apology": [
+   "promise"
+  ]
+ },
+ {
+  "id": "apology-148",
+  "group": "apology",
+  "text": "Если кто-то обиделся, прошу прощения",
+  "markers": [],
+  "apology": [
+   "conditional",
+   "direct"
+  ]
+ },
+ {
+  "id": "apology-149",
+  "group": "apology",
+  "text": "Слова вырвали из контекста, я ничего такого не имел в виду",
+  "markers": [],
+  "apology": [
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-150",
+  "group": "apology",
+  "text": "Простите, если вдруг задела. Просто хотела пошутить",
+  "markers": [],
+  "apology": [
+   "conditional",
+   "but"
+  ]
+ },
+ {
+  "id": "apology-151",
+  "group": "apology",
+  "text": "Это просто шутка, не стоит так реагировать",
+  "markers": [],
+  "apology": [
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-152",
+  "group": "apology",
+  "text": "Извиняюсь перед теми, кого задело, но свобода слова никто не отменял",
+  "markers": [],
+  "apology": [
+   "conditional",
+   "but",
+   "blame",
+   "direct"
+  ]
+ },
+ {
+  "id": "apology-153",
+  "group": "apology",
+  "text": "Мы услышали вас и сделаем выводы",
+  "markers": [],
+  "apology": [
+   "promise"
+  ]
+ },
+ {
+  "id": "apology-154",
+  "group": "apology",
+  "text": "Не понимаю, почему все так раздули из мухи слона",
+  "markers": [],
+  "apology": [
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-155",
+  "group": "apology",
+  "text": "Прошу прощения, хотя считаю, что вы слишком чувствительные",
+  "markers": [],
+  "apology": [
+   "direct",
+   "but",
+   "blame"
+  ]
+ },
+ {
+  "id": "apology-156",
+  "group": "apology",
+  "text": "Мы были неправы. С сегодняшнего дня во всех наших пиццериях можно с собаками",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-157",
+  "group": "apology",
+  "text": "Прошу прощения у всех, кого задели мои слова. Мы уже связались с покупательницей и вернули деньги",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-158",
+  "group": "apology",
+  "text": "Это была наша ошибка. Мы извиняемся и уже запустили обучение для SMM-команды",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-159",
+  "group": "apology",
+  "text": "Мне стыдно за эту шутку. Я перечислил гонорар в фонд помощи животным",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-160",
+  "group": "apology",
+  "text": "Приношу извинения. Я был неправ, и с этого дня все наши ответы проверяет редактор",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-161",
+  "group": "apology",
+  "text": "Простите меня. Мы пересмотрели правила общения с клиентами",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-162",
+  "group": "apology",
+  "text": "Мы признаём свою вину. Отныне каждый пост проверяют два человека",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-163",
+  "group": "apology",
+  "text": "Прошу прощения у всех читательниц. Пост удалён, а с автором мы прекратили сотрудничество",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-164",
+  "group": "apology",
+  "text": "Нам очень жаль. Мы вернём деньги всем, кто купил этот товар",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-165",
+  "group": "apology",
+  "text": "Простите меня, пожалуйста. Мне стыдно",
+  "markers": [],
+  "apology": [
+   "direct"
+  ]
+ },
+ {
+  "id": "apology-166",
+  "group": "apology",
+  "text": "Мы ошиблись. Собаку уже забрали в приют, а пиццерии теперь pet-friendly",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-167",
+  "group": "apology",
+  "text": "Я прошу прощения у Марии лично. Я позвонил ей, и мы договорились о встрече",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ },
+ {
+  "id": "apology-168",
+  "group": "apology",
+  "text": "Мы приносим извинения и будем работать над этим",
+  "markers": [],
+  "apology": [
+   "direct",
+   "promise"
+  ]
+ },
+ {
+  "id": "apology-169",
+  "group": "apology",
+  "text": "Простите, пожалуйста. Мы сделали выводы",
+  "markers": [],
+  "apology": [
+   "direct",
+   "promise"
+  ]
+ },
+ {
+  "id": "apology-170",
+  "group": "apology",
+  "text": "Извините нас. С сегодняшнего дня ответы в комментариях пишет живой человек, а не бот",
+  "markers": [],
+  "apology": [
+   "direct",
+   "action"
+  ]
+ }
+]

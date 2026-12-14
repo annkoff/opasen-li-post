@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Автотесты анализатора</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .t-ok { color: #1F7A52; } .t-bad { color: #B02A4E; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  tr.fail td { background: color-mix(in srgb, var(--high) 12%, transparent); }
+  tr.pass td:first-child::before { content: '✔ '; color: #1F7A52; }
+  tr.fail td:first-child::before { content: '✘ '; color: #B02A4E; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 style="margin-top:20px">Автотесты анализатора</h1>
+  <p class="muted">Прогон <code>data/testset.json</code> и обязательных проверок. Всё считается в браузере. <a href="../">← На сайт</a></p>
+  <div class="card" id="summary">Считаю…</div>
+  <div class="card"><h2>Обязательные проверки</h2><table id="fixed"></table></div>
+  <div class="card"><h2>Точность по маркерам</h2><table id="metrics"></table></div>
+  <div class="card"><h2>Проверка извинений</h2><table id="apology"></table></div>
+  <div class="card"><h2>Все фразы набора</h2><label class="small"><input type="checkbox" id="onlyFails" checked> только ошибки</label><table id="rows"></table></div>
+</main>
+<script type="module">
+import { evaluate, fixedChecks, meetsTargets } from '../js/metrics.js';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pc = (x) => (x * 100).toFixed(1) + ' %';
+const [config, testset] = await Promise.all(['../data/config.json', '../data/testset.json'].map((u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json())));
+const ev = evaluate(testset, config);
+const fixed = fixedChecks(config);
+const tg = config.targets;
+const ok = meetsTargets(ev, tg) && fixed.every((f) => f.ok);
+document.getElementById('summary').innerHTML = `<h2 class="${ok ? 't-ok' : 't-bad'}">${ok ? '✔ Все тесты пройдены' : '✘ Есть ошибки'}</h2>
+  <p>Фраз в наборе: <b>${ev.total}</b>. Общая точность <b>${pc(ev.overall.precision)}</b>, полнота <b>${pc(ev.overall.recall)}</b>, ложные тревоги на нейтральных <b>${pc(ev.falseAlarm)}</b> (${ev.neutralAlarms} из ${ev.neutralTotal}).</p>
+  <p class="small muted">Цель: точность ≥ ${tg.precision}, полнота ≥ ${tg.recall}, ложных тревог ≤ ${tg.falseAlarm * 100} %. «Возможно» считается срабатыванием; ирония — если сайт задал вопрос о шутке.</p>`;
+document.getElementById('fixed').innerHTML = fixed.map((f) => `<tr class="${f.ok ? 'pass' : 'fail'}"><td>${esc(f.name)}</td><td class="small muted">${esc(f.detail)}</td></tr>`).join('');
+const name = Object.fromEntries(config.markers.map((m) => [m.id, m.name]));
+document.getElementById('metrics').innerHTML = '<tr><th>Маркер</th><th>Точность</th><th>Полнота</th><th>TP / FP / FN</th></tr>' + Object.entries(ev.markers).map(([k, m]) => {
+  const pass = m.precision >= tg.precision && m.recall >= tg.recall;
+  return `<tr class="${pass ? 'pass' : 'fail'}"><td>${esc(name[k] || k)}</td><td>${pc(m.precision)}</td><td>${pc(m.recall)}</td><td>${m.tp} / ${m.fp} / ${m.fn}</td></tr>`;
+}).join('') + `<tr class="${ev.falseAlarm <= tg.falseAlarm ? 'pass' : 'fail'}"><td>Ложные тревоги на нейтральных</td><td colspan="3">${pc(ev.falseAlarm)}</td></tr>`;
+document.getElementById('apology').innerHTML = '<tr><th>Что ищем</th><th>Точность</th><th>Полнота</th></tr>' + Object.entries(ev.apology).map(([k, m]) => `<tr><td>${k}</td><td>${pc(m.precision)}</td><td>${pc(m.recall)}</td></tr>`).join('');
+const drawRows = () => {
+  const only = document.getElementById('onlyFails').checked;
+  const rows = ev.rows.filter((r) => !only || !r.ok);
+  document.getElementById('rows').innerHTML = '<tr><th>Фраза</th><th>Группа</th><th>Ожидалось</th><th>Получено</th></tr>' + (rows.map((r) => `<tr class="${r.ok ? 'pass' : 'fail'}"><td>${esc(r.item.text)}</td><td>${esc(r.item.group)}</td><td>${esc(r.expected.join(', ') || '—')}</td><td>${esc(r.got.join(', ') || '—')}</td></tr>`).join('') || '<tr><td colspan="4">Ошибок нет</td></tr>');
+};
+document.getElementById('onlyFails').addEventListener('change', drawRows);
+drawRows();
+document.title = (ok ? '✔ ' : '✘ ') + document.title;
+</script>
+</body>
+</html>

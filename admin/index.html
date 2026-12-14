@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка · Опасен ли твой пост?</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .admin-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .atabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+  .atabs button { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 13px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .atabs button[aria-selected='true'] { background: var(--btn); color: var(--btn-text); border-color: transparent; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 8px 14px; align-items: start; margin-bottom: 10px; }
+  .row > label { font-weight: 700; padding-top: 10px; font-size: 14px; }
+  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } .row > label { padding-top: 0; } }
+  table.ed { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.ed th { text-align: left; font-size: 13px; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--card); }
+  table.ed td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.ed input[type='text'], table.ed select, table.ed textarea { padding: 6px 8px; border-radius: 8px; font-size: 14px; min-height: 0; }
+  table.ed textarea { min-height: 56px; }
+  .ed-wrap { max-height: 60vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+  .badge-ok { color: #1F7A52; font-weight: 800; } .badge-bad { color: #B02A4E; font-weight: 800; }
+  :root[data-theme='dark'] .badge-ok { color: var(--low); } :root[data-theme='dark'] .badge-bad { color: #FF9FB5; }
+  .cmp td, .cmp th { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+  .cmp { border-collapse: collapse; width: 100%; }
+  .mini { font-size: 13px; color: var(--muted); }
+  .status-line { font-size: 14px; }
+  code { background: var(--soft); padding: 1px 6px; border-radius: 6px; }
+  .marker-block { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+</style>
+<script>try { var t = localStorage.getItem('opasen-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<main class="wrap" style="max-width:1150px">
+  <div class="admin-top" style="margin-top:18px">
+    <h1 style="margin:0;font-size:30px">Админка</h1>
+    <a href="../">← На сайт</a>
+  </div>
+
+  <section class="card" id="login" style="margin-top:16px">
+    <h2>Вход через токен GitHub</h2>
+    <p>Админка сохраняет настройки прямо в репозиторий через GitHub API. Нужен <b>fine-grained</b> токен с доступом <b>только к этому репозиторию</b> и правом <b>Contents: Read and write</b>.</p>
+    <ol class="small">
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li>Repository access → <i>Only select repositories</i> → выберите репозиторий сайта.</li>
+      <li>Permissions → Repository permissions → <i>Contents</i> → <i>Read and write</i>. Срок действия — на ваше усмотрение.</li>
+      <li>Нажмите <i>Generate token</i> и вставьте его ниже.</li>
+    </ol>
+    <p class="small muted">Токен хранится только в этой вкладке (sessionStorage) и исчезает при её закрытии. В код и в репозиторий он не попадает.</p>
+    <div class="row"><label for="repo">Репозиторий</label><input type="text" id="repo" placeholder="логин/opasen-li-post" autocomplete="off"></div>
+    <div class="row"><label for="token">Токен</label><input type="password" id="token" placeholder="github_pat_…" autocomplete="off"></div>
+    <div class="btns"><button class="btn btn-primary" id="loginBtn" type="button">Войти</button><button class="btn btn-ghost" id="offlineBtn" type="button">Работать без входа (черновик и тесты)</button></div>
+    <p id="loginMsg" class="status-line" role="status"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="card" style="margin-top:16px">
+      <div class="admin-top">
+        <div class="status-line" id="statusLine" role="status"></div>
+        <div class="btns" style="margin-top:0">
+          <button class="btn btn-primary" id="publishBtn" type="button">Опубликовать</button>
+          <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">Экспорт config.json</button>
+          <label class="btn btn-ghost btn-sm" for="importFile" style="cursor:pointer">Импорт<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+          <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Сбросить черновик</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Выйти</button>
+        </div>
+      </div>
+    </div>
+    <nav class="atabs" role="tablist" id="tabs"></nav>
+    <div class="card" id="panel" role="tabpanel"></div>
+  </section>
+</main>
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

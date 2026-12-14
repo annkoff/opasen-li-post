@@ -1,0 +1,5 @@
+*.onnx binary
+*.wasm binary
+*.png binary
+*.woff2 binary
+* text=auto eol=lf

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Опасен ли твой пост?</title>
+<meta name="description" content="Слово не воробей. Проверь пост или комментарий до публикации: обобщения, ирония без контекста, оценочная лексика и факты без источника. Текст не покидает браузер.">
+<meta name="theme-color" content="#FFF6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2A1B24" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Опасен ли твой пост?">
+<meta property="og:title" content="Опасен ли твой пост?">
+<meta property="og:description" content="Слово не воробей. Проверь его до публикации: сайт покажет, какие формулировки могут вызвать скандал и как их переписать.">
+<meta property="og:url" content="https://annkoff.github.io/opasen-li-post/">
+<meta property="og:image" content="https://annkoff.github.io/opasen-li-post/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Опасен ли твой пост? Слово не воробей. Проверь его до публикации">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://annkoff.github.io/opasen-li-post/assets/og.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preload" href="./fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+<script>
+  // тема до отрисовки, чтобы не мигало
+  try { var t = localStorage.getItem('opasen-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#check" aria-label="Опасен ли твой пост? На главную"><img src="./assets/favicon.svg" alt="" width="28" height="28"><span>Опасен ли пост?</span></a>
+    <nav class="tabs" aria-label="Разделы">
+      <a href="#check" data-view="check">Проверка</a>
+      <a href="#apology" data-view="apology">Уже прилетело</a>
+      <a href="#cases" data-view="cases">Кейсы</a>
+      <a href="#quiz" data-view="quiz">Тренажёр</a>
+      <a href="#about" data-view="about">О проекте</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему">◐</button>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <!-- Проверка поста -->
+  <section class="view" id="view-check" aria-labelledby="h-check">
+    <div class="hero">
+      <h1 id="h-check" data-text="siteTitle">Опасен ли твой пост?</h1>
+      <p data-text="subtitle">Слово не воробей. Проверь его до публикации</p>
+    </div>
+    <div class="card">
+      <label class="lbl" for="postText">Текст поста или комментария</label>
+      <textarea id="postText" placeholder="Вставьте текст, который собираетесь опубликовать…" maxlength="5000" aria-describedby="postCount privacyNote"></textarea>
+      <div class="field-row"><span id="postCount" aria-live="polite">0 / 5000</span><span class="kbd">Ctrl + Enter — проверить</span></div>
+      <details class="ctx" id="ctxBox">
+        <summary>На что вы отвечаете? (необязательно)</summary>
+        <label class="sr-only" for="ctxText">Сообщение, на которое вы отвечаете</label>
+        <textarea id="ctxText" placeholder="Например: вопрос покупательницы, на который вы пишете ответ" maxlength="2000"></textarea>
+      </details>
+      <div class="btns">
+        <button class="btn btn-primary" id="checkBtn" type="button">Проверить</button>
+        <button class="btn btn-ghost" id="exampleBtn" type="button">Попробовать пример</button>
+        <button class="btn btn-ghost" id="jokeBtn" type="button" aria-pressed="false" title="Задать вопрос про шутку вручную">🎭 Тут есть шутка</button>
+      </div>
+      <p class="privacy" id="privacyNote"><span aria-hidden="true">🔒</span><span data-text="privacyNote">Текст никуда не отправляется: проверка и нейросеть работают прямо в вашем браузере.</span></p>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <details class="card history" id="historyBox">
+      <summary><b>История проверок</b> <span class="muted small">(хранится только на этом устройстве)</span></summary>
+      <div id="historyList"></div>
+    </details>
+  </section>
+
+  <!-- Проверка извинения -->
+  <section class="view" id="view-apology" aria-labelledby="h-apology" hidden>
+    <div class="hero">
+      <h1 id="h-apology">Уже прилетело?</h1>
+      <p>Проверьте черновик извинения или ответа на критику до публикации.</p>
+    </div>
+    <div class="card">
+      <label class="lbl" for="apologyText">Черновик извинения</label>
+      <textarea id="apologyText" placeholder="Например: Простите, если кого-то обидел, но это была шутка…" maxlength="5000"></textarea>
+      <div class="btns">
+        <button class="btn btn-primary" id="apologyBtn" type="button">Проверить извинение</button>
+        <button class="btn btn-ghost" id="apologyExample" type="button">Пример неудачного</button>
+        <button class="btn btn-ghost" id="apologyExample2" type="button">Пример удачного</button>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Текст не покидает ваш браузер.</span></p>
+    </div>
+    <div id="apologyResult" class="result" aria-live="polite"></div>
+    <h2 style="margin-top:28px">Четыре стратегии из исследования</h2>
+    <div class="strategies" id="strategies"></div>
+  </section>
+
+  <!-- Кейсы -->
+  <section class="view" id="view-cases" aria-labelledby="h-cases" hidden>
+    <div class="hero">
+      <h1 id="h-cases">Кейсы</h1>
+      <p>Семь публичных историй 2022–2026 годов, на которых выделены маркеры риска.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Фильтр по маркеру" id="caseFilters"></div>
+    <div class="cases" id="caseList"></div>
+  </section>
+
+  <!-- Тренажёр -->
+  <section class="view" id="view-quiz" aria-labelledby="h-quiz" hidden>
+    <div class="hero">
+      <h1 id="h-quiz">Тренажёр «Найди маркер»</h1>
+      <p>Отметьте маркеры риска в каждой фразе. Если их нет, ничего не отмечайте.</p>
+    </div>
+    <div class="card" id="quizBox"></div>
+  </section>
+
+  <!-- О проекте -->
+  <section class="view about" id="view-about" aria-labelledby="h-about" hidden>
+    <div class="hero"><h1 id="h-about" data-text="aboutTitle">О проекте</h1></div>
+    <div class="card" id="aboutBox"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-text="footer">Проектно-исследовательская работа · Анна Ким, РАНХиГС, 2026</span>
+    <span><a id="repoLink" href="https://github.com/annkoff/opasen-li-post">Исходный код</a></span>
+  </div>
+</footer>
+<div id="tipLayer"></div>
+<noscript><p class="wrap">Для проверки текста включите JavaScript.</p></noscript>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
