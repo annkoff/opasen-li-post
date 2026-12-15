@@ -1,7 +1,7 @@
 // Интерфейс «Опасен ли твой пост?». Логика проверки — в analyzer.js и apology.js.
-import { analyze, shareReport, MARKER_IDS } from './analyzer.js';
-import { checkApology } from './apology.js';
-import { rewrite } from './rewrite.js';
+import { analyze, shareReport, MARKER_IDS } from './analyzer.js?v=202612151136';
+import { checkApology } from './apology.js?v=202612151136';
+import { rewrite } from './rewrite.js?v=202612151136';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -68,7 +68,7 @@ function startWorker() {
   if (worker || !nnEnabled()) return;
   if (typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') { S.nnState = 'unsupported'; return; }
   try {
-    worker = new Worker(new URL('./nn-worker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./nn-worker.js?v=202612151136', import.meta.url), { type: 'module' });
   } catch { S.nnState = 'unsupported'; worker = null; return; }
   S.nnState = 'loading';
   worker.onmessage = (e) => {
@@ -517,8 +517,10 @@ function renderAbout() {
 /* ---------------- Старт ---------------- */
 async function init() {
   initTheme();
+  $('#postText').addEventListener('keydown', (e) => { if (!CFG && (e.ctrlKey || e.metaKey) && e.key === 'Enter') S.pendingCheck = true; });
   try { CFG = await loadConfig(); } catch (e) {
-    $('#result').innerHTML = `<div class="card"><p>Не удалось загрузить настройки анализатора. Обновите страницу.</p></div>`;
+    $('#result').innerHTML = `<div class="card"><p>Не удалось загрузить настройки анализатора. Проверьте интернет и обновите страницу (Ctrl+Shift+R).</p></div>`;
+    window.__opasenReady = true;
     return;
   }
   for (const el of $$('[data-text]')) { const v = CFG.texts[el.dataset.text]; if (typeof v === 'string') el.textContent = v; }
@@ -547,5 +549,9 @@ async function init() {
   renderAbout();
   renderHistory();
   updateCount();
+  const cb = $('#checkBtn'); cb.disabled = false; cb.textContent = 'Проверить';
+  window.__opasenReady = true;
+  // если человек ввёл текст и нажал Ctrl+Enter до загрузки — проверяем сразу
+  if (S.pendingCheck) runCheck();
 }
 init();

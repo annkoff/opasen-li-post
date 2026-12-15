@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Автотесты анализатора</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/style.css?v=202612151136">
 <style>
   .t-ok { color: #1F7A52; } .t-bad { color: #B02A4E; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -27,7 +27,7 @@
   <div class="card"><h2>Все фразы набора</h2><label class="small"><input type="checkbox" id="onlyFails" checked> только ошибки</label><table id="rows"></table></div>
 </main>
 <script type="module">
-import { evaluate, fixedChecks, meetsTargets } from '../js/metrics.js';
+import { evaluate, fixedChecks, meetsTargets } from '../js/metrics.js?v=202612151136';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pc = (x) => (x * 100).toFixed(1) + ' %';
 const [config, testset] = await Promise.all(['../data/config.json', '../data/testset.json'].map((u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json())));

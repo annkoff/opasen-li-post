@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 <link rel="preload" href="./fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=202612151136">
 <script>
   // тема до отрисовки, чтобы не мигало
   try { var t = localStorage.getItem('opasen-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -62,7 +62,7 @@
         <textarea id="ctxText" placeholder="Например: вопрос покупательницы, на который вы пишете ответ" maxlength="2000"></textarea>
       </details>
       <div class="btns">
-        <button class="btn btn-primary" id="checkBtn" type="button">Проверить</button>
+        <button class="btn btn-primary" id="checkBtn" type="button" disabled>Загрузка…</button>
         <button class="btn btn-ghost" id="exampleBtn" type="button">Попробовать пример</button>
         <button class="btn btn-ghost" id="jokeBtn" type="button" aria-pressed="false" title="Задать вопрос про шутку вручную">🎭 Тут есть шутка</button>
       </div>
@@ -132,6 +132,16 @@
 </footer>
 <div id="tipLayer"></div>
 <noscript><p class="wrap">Для проверки текста включите JavaScript.</p></noscript>
-<script type="module" src="./js/app.js"></script>
+<script type="module" src="./js/app.js?v=202612151136"></script>
+<script>
+// если модули не загрузились (старый кэш, блокировщик, обрыв сети) — подсказываем, что делать
+setTimeout(function () {
+  if (window.__opasenReady) return;
+  var b = document.getElementById('checkBtn');
+  if (b) { b.textContent = 'Проверить'; }
+  var r = document.getElementById('result');
+  if (r) r.innerHTML = '<div class="card"><p><b>Сайт загружается дольше обычного.</b> Обновите страницу с очисткой кэша: Ctrl+Shift+R (на телефоне — закройте вкладку и откройте ссылку заново).</p></div>';
+}, 20000);
+</script>
 </body>
 </html>

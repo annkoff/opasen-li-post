@@ -1,6 +1,6 @@
 // Админ-панель: черновик в localStorage, публикация коммитом через GitHub API.
-import { analyze, MARKER_IDS } from './analyzer.js';
-import { evaluate, meetsTargets, fixedChecks } from './metrics.js';
+import { analyze, MARKER_IDS } from './analyzer.js?v=202612151136';
+import { evaluate, meetsTargets, fixedChecks } from './metrics.js?v=202612151136';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

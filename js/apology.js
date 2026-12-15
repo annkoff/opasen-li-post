@@ -1,5 +1,5 @@
 // Проверка извинения: что в кейсах не сработало и что сработало. Чистые функции.
-import { normalize } from './analyzer.js';
+import { normalize } from './analyzer.js?v=202612151136';
 
 const cache = new WeakMap();
 function compiled(config) {

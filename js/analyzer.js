@@ -1,6 +1,6 @@
 // Анализатор «Опасен ли твой пост?» — чистые функции, без DOM.
 // Все словари, веса и пороги приходят из data/config.json.
-import { stem } from '../vendor/snowball-ru.js';
+import { stem } from '../vendor/snowball-ru.js?v=202612151136';
 
 export const MARKER_IDS = ['generalization', 'irony', 'evaluative', 'unproven'];
 

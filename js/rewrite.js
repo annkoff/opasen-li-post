@@ -1,7 +1,7 @@
 // Автоисправление: безопасная версия текста пользователя.
 // Правит только то, что нашёл анализатор, и после каждой правки проверяет текст заново.
 // Все замены — в config.rewrite (редактируются в админке, вкладка «Исправления»).
-import { analyze, tokSpan, ADJ_END, FUNC } from './analyzer.js';
+import { analyze, tokSpan, ADJ_END, FUNC } from './analyzer.js?v=202612151136';
 
 const L = 'а-яёa-z';
 const bounded = (src) => new RegExp(`(?<![${L}])(?:${src})(?![${L}])`, 'giu');

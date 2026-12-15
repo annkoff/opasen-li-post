@@ -1,6 +1,6 @@
 // Замер точности на проверочном наборе. Общий для tests/, admin/ и консольного скрипта.
-import { analyze, predictedMarkers, MARKER_IDS } from './analyzer.js';
-import { checkApology, apologyFlags } from './apology.js';
+import { analyze, predictedMarkers, MARKER_IDS } from './analyzer.js?v=202612151136';
+import { checkApology, apologyFlags } from './apology.js?v=202612151136';
 
 export const APOLOGY_FLAGS = ['conditional', 'but', 'blame', 'promise', 'direct', 'action'];
 
