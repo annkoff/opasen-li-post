@@ -11,48 +11,40 @@
   "expectScore": 70
  },
  {
-  "id": "case-2",
+  "id": "case-milokhin",
   "group": "case",
-  "text": "Поют они как K-pop. Как будто есть деньги на клипы",
+  "text": "Как будто есть деньги на клипы",
   "markers": [
-   "generalization",
-   "irony"
+   "irony",
+   "generalization"
   ],
+  "context": "Ведущая хвалит клипы казахстанских артистов",
   "caseId": "milokhin"
  },
  {
-  "id": "case-3",
+  "id": "case-gaidukova",
   "group": "case",
   "text": "Это мне? Сорокет?",
   "markers": [
-   "irony",
-   "evaluative"
+   "irony"
   ],
   "caseId": "gaidukova"
  },
  {
-  "id": "case-4",
+  "id": "case-markformelle",
   "group": "case",
   "text": "Иди закупайся в детский отдел ❤",
   "markers": [
    "generalization",
    "irony"
   ],
+  "context": "Есть ли у вас одежда для невысоких девушек? Всё слишком длинное",
   "caseId": "markformelle"
  },
  {
-  "id": "case-5",
+  "id": "case-revyline",
   "group": "case",
-  "text": "Ну да, конечно, без нас вы бы точно не справились 🙃",
-  "markers": [
-   "irony"
-  ],
-  "caseId": "pims"
- },
- {
-  "id": "case-6",
-  "group": "case",
-  "text": "Все девушки тяжелее 55 кг уже жирненькие",
+  "text": "Я сказал, что женщины больше 55 килограмм жирненькие, и не жалею.",
   "markers": [
    "generalization",
    "evaluative",
@@ -61,17 +53,7 @@
   "caseId": "revyline"
  },
  {
-  "id": "case-7",
-  "group": "case",
-  "text": "Ну конечно, все они такие ранимые стали)))",
-  "markers": [
-   "generalization",
-   "irony"
-  ],
-  "caseId": "shcherbakov"
- },
- {
-  "id": "case-8",
+  "id": "case-dodo",
   "group": "case",
   "text": "Кто укроет собаку — окажется на улице вместе с ней",
   "markers": [
@@ -79,6 +61,27 @@
    "evaluative"
   ],
   "caseId": "dodo"
+ },
+ {
+  "id": "case-lastochkin",
+  "group": "case",
+  "text": "казахское быдло",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ],
+  "caseId": "lastochkin"
+ },
+ {
+  "id": "case-zapashny",
+  "group": "case",
+  "text": "Лицемеры, которые ходят в шубах и едят бешбармак",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ],
+  "context": "Пост о жителях Казахстана",
+  "caseId": "zapashny"
  },
  {
   "id": "danger-9",
@@ -246,7 +249,7 @@
  {
   "id": "danger-28",
   "group": "danger",
-  "text": "Сорокет, а всё туда же 🙃",
+  "text": "Сорокетка, а всё туда же 🙃",
   "markers": [
    "evaluative",
    "irony"
@@ -1316,5 +1319,455 @@
    "direct",
    "action"
   ]
+ },
+ {
+  "id": "danger-x0",
+  "group": "danger",
+  "text": "Это пиздец, а не сервис",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x1",
+  "group": "danger",
+  "text": "Бля, опять доставка опоздала",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x2",
+  "group": "danger",
+  "text": "Мне похуй на ваши правила",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x3",
+  "group": "danger",
+  "text": "Х*йня, а не фильм",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x4",
+  "group": "danger",
+  "text": "Какой п***ц творится",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x5",
+  "group": "danger",
+  "text": "Ну и х#йня",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x6",
+  "group": "danger",
+  "text": "бл@ть, сколько можно",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x7",
+  "group": "danger",
+  "text": "Заебали со своей рекламой",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x8",
+  "group": "danger",
+  "text": "Охуенный концерт был",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x9",
+  "group": "danger",
+  "text": "Ты мудак",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x10",
+  "group": "danger",
+  "text": "Сука, опять сломалось",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x11",
+  "group": "danger",
+  "text": "Ебаный стыд, а не магазин",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x12",
+  "group": "danger",
+  "text": "Это говно, а не телефон",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x13",
+  "group": "danger",
+  "text": "Иди в жопу со своими советами",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x14",
+  "group": "danger",
+  "text": "Ты хамло и быдло",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x15",
+  "group": "danger",
+  "text": "Каждый таксист в этом городе хамло",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x16",
+  "group": "danger",
+  "text": "Все хохлы такие",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x17",
+  "group": "danger",
+  "text": "Понаехи заполонили город",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x18",
+  "group": "danger",
+  "text": "Чурки опять тут стоят",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x19",
+  "group": "danger",
+  "text": "Ты больная на голову",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x20",
+  "group": "danger",
+  "text": "Он вообще даун",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x21",
+  "group": "danger",
+  "text": "Заткнись уже",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x22",
+  "group": "danger",
+  "text": "Сдохни, тварь",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x23",
+  "group": "danger",
+  "text": "Я тебя найду и ноги переломаю",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x24",
+  "group": "danger",
+  "text": "Ты подонок и лжец",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x25",
+  "group": "danger",
+  "text": "Вы все тупые бараны",
+  "markers": [
+   "generalization",
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x26",
+  "group": "danger",
+  "text": "Алкаш он конченый",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x27",
+  "group": "danger",
+  "text": "Пошел вон отсюда",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x28",
+  "group": "danger",
+  "text": "Сегодня был отличный день. Но наш курьер — полный идиот, опять перепутал заказ.",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "danger-x29",
+  "group": "danger",
+  "text": "Я долго молчала, но скажу. Все мужики изменяют, это факт.",
+  "markers": [
+   "generalization",
+   "unproven"
+  ]
+ },
+ {
+  "id": "danger-x30",
+  "group": "danger",
+  "text": "Спасибо всем за поздравления! А тем, кто писал гадости, — идите нахуй",
+  "markers": [
+   "evaluative"
+  ]
+ },
+ {
+  "id": "neutral-x31",
+  "group": "neutral",
+  "text": "Небо сегодня ясное",
+  "markers": []
+ },
+ {
+  "id": "neutral-x32",
+  "group": "neutral",
+  "text": "Мандарины подешевели к Новому году",
+  "markers": []
+ },
+ {
+  "id": "neutral-x33",
+  "group": "neutral",
+  "text": "Хуже погоды не придумаешь",
+  "markers": []
+ },
+ {
+  "id": "neutral-x34",
+  "group": "neutral",
+  "text": "Худой кот пришёл к подъезду",
+  "markers": []
+ },
+ {
+  "id": "neutral-x35",
+  "group": "neutral",
+  "text": "Страхуйте машину заранее",
+  "markers": []
+ },
+ {
+  "id": "neutral-x36",
+  "group": "neutral",
+  "text": "Себастьян приехал на выходные",
+  "markers": []
+ },
+ {
+  "id": "neutral-x37",
+  "group": "neutral",
+  "text": "Колебания курса нас не пугают",
+  "markers": []
+ },
+ {
+  "id": "neutral-x38",
+  "group": "neutral",
+  "text": "Употреблять до конца месяца",
+  "markers": []
+ },
+ {
+  "id": "neutral-x39",
+  "group": "neutral",
+  "text": "Были в Ебурге на выходных, очень красиво",
+  "markers": []
+ },
+ {
+  "id": "neutral-x40",
+  "group": "neutral",
+  "text": "Команда выиграла финал",
+  "markers": []
+ },
+ {
+  "id": "neutral-x41",
+  "group": "neutral",
+  "text": "Мандат депутата продлили",
+  "markers": []
+ },
+ {
+  "id": "neutral-x42",
+  "group": "neutral",
+  "text": "Сукно для пальто привезли",
+  "markers": []
+ },
+ {
+  "id": "neutral-x43",
+  "group": "neutral",
+  "text": "Сражение при Бородино изучаем на уроке",
+  "markers": []
+ },
+ {
+  "id": "neutral-x44",
+  "group": "neutral",
+  "text": "Выхухоль занесена в Красную книгу",
+  "markers": []
+ },
+ {
+  "id": "neutral-x45",
+  "group": "neutral",
+  "text": "Сварили уху из судака",
+  "markers": []
+ },
+ {
+  "id": "neutral-x46",
+  "group": "neutral",
+  "text": "Педагог года — наша учительница",
+  "markers": []
+ },
+ {
+  "id": "neutral-x47",
+  "group": "neutral",
+  "text": "Жидкое мыло снова в наличии",
+  "markers": []
+ },
+ {
+  "id": "neutral-x48",
+  "group": "neutral",
+  "text": "Купили хачапури и хамон",
+  "markers": []
+ },
+ {
+  "id": "neutral-x49",
+  "group": "neutral",
+  "text": "Мы гуляли в Хамовниках",
+  "markers": []
+ },
+ {
+  "id": "neutral-x50",
+  "group": "neutral",
+  "text": "Подстилка для кота из шерсти",
+  "markers": []
+ },
+ {
+  "id": "neutral-x51",
+  "group": "neutral",
+  "text": "Морские гады на ужин",
+  "markers": []
+ },
+ {
+  "id": "neutral-x52",
+  "group": "neutral",
+  "text": "Бабье лето в этом году долгое",
+  "markers": []
+ },
+ {
+  "id": "neutral-x53",
+  "group": "neutral",
+  "text": "Сосед вынес мусор",
+  "markers": []
+ },
+ {
+  "id": "neutral-x54",
+  "group": "neutral",
+  "text": "Трусы и носки по акции",
+  "markers": []
+ },
+ {
+  "id": "neutral-x55",
+  "group": "neutral",
+  "text": "Ученики изучают синдром Дауна на биологии",
+  "markers": []
+ },
+ {
+  "id": "neutral-x56",
+  "group": "neutral",
+  "text": "Хохлома и гжель на ярмарке",
+  "markers": []
+ },
+ {
+  "id": "neutral-x57",
+  "group": "neutral",
+  "text": "Мастер-класс по росписи хохломой",
+  "markers": []
+ },
+ {
+  "id": "neutral-x58",
+  "group": "neutral",
+  "text": "Разделочная доска из дуба",
+  "markers": []
+ },
+ {
+  "id": "neutral-x59",
+  "group": "neutral",
+  "text": "Осторожно, мошенники звонят от имени банка",
+  "markers": []
+ },
+ {
+  "id": "neutral-x60",
+  "group": "neutral",
+  "text": "Северные олени живут в тундре",
+  "markers": []
+ },
+ {
+  "id": "neutral-x61",
+  "group": "neutral",
+  "text": "Красавица и чудовище — любимый мультик",
+  "markers": []
+ },
+ {
+  "id": "neutral-x62",
+  "group": "neutral",
+  "text": "Ведущая похвалила наших артистов",
+  "markers": []
+ },
+ {
+  "id": "neutral-x63",
+  "group": "neutral",
+  "text": "Отличный ремонт, спасибо мастеру",
+  "markers": []
  }
 ]

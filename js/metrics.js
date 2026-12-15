@@ -74,9 +74,10 @@ export function fixedChecks(config) {
   t(`Контрольный пример «${c.text}» даёт ровно ${c.expectedScore ?? 70} %`, r.score === (c.expectedScore ?? 70), `получено ${r.score} %`);
   t('Контрольный пример: маркеры «обобщение» + «ирония»', gotIds.length === 2 && gotIds.includes('generalization') && gotIds.includes('irony'), gotIds.join(', '));
   t('Контрольный пример: уровень «высокий»', r.level.id === 'high', r.level.name);
-  for (const cs of config.cases || []) {
+  for (const cs of (config.cases || []).filter((x) => x.phrase)) {
     const rr = analyze(cs.phrase, config, { context: cs.context, ironyAnswer: 'unsure' });
-    const got = MARKER_IDS.filter((m) => rr.markers[m]?.counted);
+    const pred = predictedMarkers(rr);
+    const got = MARKER_IDS.filter((m) => pred.has(m));
     const missing = cs.markers.filter((m) => !got.includes(m));
     t(`Кейс ${cs.who}: найдены ${cs.markers.join(' + ')}`, missing.length === 0, `найдено: ${got.join(', ') || '—'}; ${rr.score} %`);
   }
@@ -90,7 +91,7 @@ export function fixedChecks(config) {
   const a2 = checkApology('Мы просим прощения. С сегодняшнего дня все пиццерии стали pet-friendly, а собаку мы забрали в приют', config);
   t('Извинение: хвалит прямое извинение с действием', a2.tone === 'good', a2.verdict);
   let max = 0;
-  const all = (config.cases || []).map((x) => x.phrase).concat([
+  const all = (config.cases || []).map((x) => x.phrase).filter(Boolean).concat([
     'Все бабы дуры, жирненькие колхозницы, доказано!!! 🤡 Ахахах, вы все такие, иди поплачь',
     'Все блогеры нищеброды и все знают, что 100% из них тупые))) 🙃'
   ]);

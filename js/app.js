@@ -1,6 +1,7 @@
 // Интерфейс «Опасен ли твой пост?». Логика проверки — в analyzer.js и apology.js.
 import { analyze, shareReport, MARKER_IDS } from './analyzer.js';
 import { checkApology } from './apology.js';
+import { rewrite } from './rewrite.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -151,6 +152,7 @@ function renderResult() {
     </div>
     <h2 style="margin-top:24px">Маркеры риска</h2>
     <div class="markers">${CFG.markers.map((m) => markerCard(m, r)).join('')}</div>
+    ${rewriteBlock(r)}
     ${saferBlock(r)}
     ${pauseBlock(r)}
     <div class="card" style="margin-top:16px">
@@ -244,11 +246,31 @@ function markerCard(m, r) {
   const off = status === 'none';
   return `<article class="mcard ${off ? 'off' : ''} ${status === 'maybe' ? 'maybe' : ''}" style="--mc:${esc(color)}" aria-label="${esc(m.name)}: ${STATUS_TXT[status]}">
     <h3><span aria-hidden="true">${esc(m.icon)}</span> ${esc(m.name)} <span class="status ${status}">${STATUS_TXT[status]}</span></h3>
-    <div class="meta">Вес ${m.weight} · встречался в ${esc(m.freq)} кейсах</div>
+    <div class="meta">Вес ${m.weight}</div>
     ${off ? '' : `<p style="margin:0">${esc(m.description)}</p>`}
     ${rules ? `<ul class="rules">${rules}</ul>` : ''}
     ${off ? (m.id === 'irony' && !r.ironyAsk ? `<p class="small muted" style="margin:0">Признаков шутки не видно. Если она есть, нажмите «Тут есть шутка».</p>` : '') : `<div class="advice"><b>Как переписать:</b> ${esc(m.advice)}</div>`}
   </article>`;
+}
+const MK_RU = { generalization: 'обобщение', irony: 'ирония', evaluative: 'оценка', unproven: 'факт' };
+function rewriteBlock(r) {
+  const anyRisk = r.findings.some((f) => f.status !== 'dismissed' && f.status !== 'rejected');
+  if (!anyRisk) return '';
+  const rw = rewrite(S.text, CFG, { context: S.context, ironyAnswer: S.ironyAnswer });
+  S.rewrite = rw;
+  if (!rw.changed && !rw.manual.length) return '';
+  const after = rw.changed ? analyze(rw.text, CFG, { context: S.context, ironyAnswer: S.ironyAnswer }) : null;
+  const changes = rw.changes.filter((c) => c.from || c.to);
+  return `<div class="card rewrite" style="margin-top:16px">
+    <h2>✍️ ${esc(CFG.texts.rewriteTitle || 'Безопасная версия')}</h2>
+    ${rw.changed ? `<p class="small muted" style="margin-top:0">${esc(CFG.texts.rewriteNote || '')}</p>
+    <label class="sr-only" for="rwText">Безопасная версия текста</label>
+    <textarea id="rwText" class="rw-text" rows="${Math.min(10, Math.max(3, Math.ceil(rw.text.length / 60)))}">${esc(rw.text)}</textarea>
+    <p class="rw-score">Риск: <b>${r.score} %</b> → <b style="color:${esc(after.level.color)}">${after.score} %</b> · ${esc(after.level.name.toLowerCase())}</p>
+    ${changes.length ? `<details class="rw-changes"><summary>Что изменено (${changes.length})</summary><ul>${changes.map((c) => `<li>${c.from ? `<span class="from">${c.marker === 'evaluative' && /мат|груб/.test(c.why) ? '***' : esc(c.from)}</span>` : ''}<span class="arrow">→</span>${c.to ? `<span class="to">${esc(c.to)}</span>` : '<span class="muted">убрано</span>'} <span class="small muted">— ${esc(c.why)}</span></li>`).join('')}</ul></details>` : ''}
+    <div class="btns"><button class="btn btn-primary" id="rwCheck" type="button">Проверить этот вариант</button><button class="btn btn-ghost" id="rwCopy" type="button">📋 Скопировать</button></div>` : '<p class="muted" style="margin-top:0">Автоматически исправить без потери смысла не получилось.</p>'}
+    ${rw.manual.length ? `<div class="rw-manual"><b>Перепишите сами:</b><ul>${rw.manual.map((m) => `<li>${m.fragment ? `«${esc(m.fragment)}» <span class="muted">(${MK_RU[m.marker] || ''})</span> — ` : ''}${esc(m.tip)}</li>`).join('')}</ul></div>` : ''}
+  </div>`;
 }
 function saferBlock(r) {
   const reps = r.replacements || [];
@@ -342,7 +364,9 @@ function bindResult() {
   }
   $('#shareBtn')?.addEventListener('click', () => copyText(shareReport(S.result, CFG, S.shareWithText ? S.text : '')));
   $('#shareText')?.addEventListener('change', (e) => { S.shareWithText = e.target.checked; });
-  $('#rewriteBtn')?.addEventListener('click', () => { $('#postText').focus(); $('#postText').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  $('#rwCheck')?.addEventListener('click', () => { $('#postText').value = $('#rwText').value; updateCount(); runCheck(); });
+  $('#rwCopy')?.addEventListener('click', () => copyText($('#rwText').value, 'Текст скопирован'));
+  $('#rewriteBtn')?.addEventListener('click', () => { const el = $('#rwText') || $('.rewrite'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus?.(); } });
   $('#pauseOk')?.addEventListener('click', () => { S.pauseDismissed = true; renderResult(); });
 }
 document.addEventListener('click', (e) => { if (tipFor && !e.target.closest('mark.mk') && !e.target.closest('.tip')) hideTip(); });
@@ -376,10 +400,10 @@ function renderHistory() {
 }
 
 /* ---------------- Утилиты ---------------- */
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); toast('Итог скопирован'); return; } catch { /* fallback */ }
+async function copyText(t, msg = 'Итог скопирован') {
+  try { await navigator.clipboard.writeText(t); toast(msg); return; } catch { /* fallback */ }
   const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); toast('Итог скопирован'); } catch { toast('Не удалось скопировать'); }
+  try { document.execCommand('copy'); toast(msg); } catch { toast('Не удалось скопировать'); }
   ta.remove();
 }
 let toastT;
@@ -414,6 +438,12 @@ function runApology() {
 
 /* ---------------- Кейсы ---------------- */
 let caseFilter = 'all';
+// источник кейса: «Название | https://…»
+function srcLink(x) {
+  const [t, u] = typeof x === 'string' ? (x.includes('|') ? x.split('|').map((v) => v.trim()) : [x.trim(), x.trim()]) : [x.title, x.url];
+  if (!/^https?:\/\//i.test(u || '')) return '';
+  return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>`;
+}
 function renderCases() {
   if (!CFG) return;
   const f = $('#caseFilters');
@@ -424,10 +454,12 @@ function renderCases() {
   const list = CFG.cases.filter((c) => caseFilter === 'all' || c.markers.includes(caseFilter));
   $('#caseList').innerHTML = list.map((c) => `<article class="card case">
     <div class="year">${esc(c.year)}</div><h3>${esc(c.who)}</h3>
-    <blockquote>«${esc(c.phrase)}»${c.paraphrase ? '<br><span class="small muted">пересказ сути, не дословная цитата</span>' : ''}</blockquote>
-    <div class="chips">${c.markers.map((id) => { const m = mk(id); return `<span class="chip" style="--mc:${esc(mColor(m))}">${esc(m.icon)} ${esc(m.short)}</span>`; }).join('')}</div>
+    ${c.what ? `<p class="what">${esc(c.what)}</p>` : ''}
+    ${c.phrase ? `<blockquote>«${esc(c.phrase)}»${c.paraphrase ? '<br><span class="small muted">пересказ, не дословная цитата</span>' : ''}</blockquote>` : ''}
+    <div class="chips">${c.markers.map((id) => { const m = mk(id); return `<span class="chip" style="--mc:${esc(mColor(m))}">${esc(m.icon)} ${esc(m.short)}</span>`; }).join('') || '<span class="small muted">кейс про ответ, а не про фразу</span>'}</div>
     <dl><dt>Как отвечали</dt><dd>${esc(c.response)}${c.strategy && strat[c.strategy] ? ` <span class="muted">(${esc(strat[c.strategy])})</span>` : ''}</dd><dt>Чем кончилось</dt><dd>${esc(c.outcome)}</dd></dl>
-    <button class="btn btn-ghost btn-sm" type="button" data-case="${esc(c.id)}">Проверить эту фразу</button></article>`).join('') || '<p class="muted">Кейсов с этим маркером нет.</p>';
+    ${(c.sources || []).length ? `<p class="small sources">Источники: ${c.sources.map(srcLink).filter(Boolean).join(', ')}</p>` : ''}
+    ${c.phrase ? `<button class="btn btn-ghost btn-sm" type="button" data-case="${esc(c.id)}">Проверить эту фразу</button>` : ''}</article>`).join('') || '<p class="muted">Кейсов с этим маркером нет.</p>';
   for (const b of $$('[data-case]')) b.addEventListener('click', () => {
     const c = CFG.cases.find((x) => x.id === b.dataset.case);
     $('#postText').value = c.phrase; $('#ctxText').value = c.context || ''; $('#ctxBox').open = !!c.context;
@@ -476,8 +508,8 @@ function renderAbout() {
   const t = CFG.texts;
   $('#aboutBox').innerHTML = (t.about || []).map((p) => `<p>${esc(p)}</p>`).join('') + `
     <h2 style="margin-top:18px">Маркеры и веса</h2>
-    <div style="overflow-x:auto"><table class="weights"><thead><tr><th>Маркер</th><th>Встречался</th><th>Вес</th></tr></thead><tbody>
-    ${CFG.markers.map((m) => `<tr><td>${esc(m.icon)} ${esc(m.name)}</td><td>${esc(m.freq)}</td><td><b>${m.weight}</b></td></tr>`).join('')}</tbody></table></div>
+    <div style="overflow-x:auto"><table class="weights"><thead><tr><th>Маркер</th><th>Вес</th></tr></thead><tbody>
+    ${CFG.markers.map((m) => `<tr><td>${esc(m.icon)} ${esc(m.name)}</td><td><b>${m.weight}</b></td></tr>`).join('')}</tbody></table></div>
     <p>Уровни: ${CFG.levels.map((l) => `${esc(l.name.toLowerCase())} — от ${l.min} %`).join(', ')}.</p>
     <p><a href="${esc(t.repoUrl)}">Исходный код и методика на GitHub</a></p>`;
 }

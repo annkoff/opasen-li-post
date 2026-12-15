@@ -259,3 +259,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: s
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .cases > .card + .card, .strategies > * + *, .markers > * + * { margin-top: 0; }
+
+/* безопасная версия */
+.rewrite .rw-text{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px 14px;border-radius:14px;border:2px solid var(--border, #f3c6d6);background:var(--card, #fff);color:inherit;resize:vertical}
+.rewrite .rw-score{margin:10px 0 4px;font-size:16px}
+.rewrite .rw-changes ul,.rewrite .rw-manual ul{margin:6px 0 0;padding-left:20px}
+.rewrite .rw-changes li,.rewrite .rw-manual li{margin:4px 0}
+.rewrite .rw-changes .from{text-decoration:line-through;opacity:.75}
+.rewrite .rw-changes .arrow{margin:0 6px}
+.rewrite .rw-changes .to{font-weight:700}
+.rewrite .rw-manual{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg-2, #fff0f5)}
+.case .what{margin:6px 0 10px}
+.case .sources{margin:8px 0 10px}
+.case .sources a{color:inherit}

@@ -132,7 +132,8 @@ function validate(cfg) {
   const thr = Number(cfg.nn?.threshold);
   if (!(thr >= 0 && thr <= 1)) errs.push('порог нейросети должен быть от 0 до 1');
   const d = cfg.dict || {};
-  for (const key of ['attribution', 'obscene', 'irony', 'unproven']) for (const e of d[key] || []) if (e.re) { try { new RegExp(e.re, 'u'); } catch { errs.push(`ошибка в регулярке (${key}): ${e.re}`); } }
+  for (const key of ['attribution', 'obscene', 'obsceneMasks', 'irony', 'unproven']) for (const e of d[key] || []) if (e.re) { try { new RegExp(e.re, 'u'); } catch { errs.push(`ошибка в регулярке (${key}): ${e.re}`); } }
+  for (const key of ['words', 'phrases', 'quantifiers', 'ironyDrop']) for (const e of cfg.rewrite?.[key] || []) { try { new RegExp(e.re, 'u'); if (e.prev) new RegExp(e.prev, 'u'); } catch { errs.push(`ошибка в регулярке исправлений (${key}): ${e.re}`); } }
   for (const key of ['bad', 'good']) for (const e of cfg.apology?.[key] || []) { try { new RegExp(e.re, 'u'); } catch { errs.push(`ошибка в регулярке извинений: ${e.re}`); } }
   return errs;
 }
@@ -177,7 +178,7 @@ const pc = (x) => (x * 100).toFixed(1) + ' %';
 
 /* ---------------- Вкладки ---------------- */
 const TABS = [
-  ['markers', 'Маркеры'], ['dicts', 'Словари'], ['levels', 'Уровни риска'], ['nn', 'Нейросеть'], ['replacements', 'Замены'], ['apology', 'Извинения'],
+  ['markers', 'Маркеры'], ['dicts', 'Словари'], ['levels', 'Уровни риска'], ['nn', 'Нейросеть'], ['replacements', 'Замены'], ['rewrite', 'Исправления'], ['apology', 'Извинения'],
   ['cases', 'Кейсы'], ['quiz', 'Тренажёр'], ['texts', 'Тексты'], ['testset', 'Исключения и набор'], ['accuracy', 'Точность'], ['sandbox', 'Тестовая зона'], ['history', 'История версий']
 ];
 function renderTabs() {
@@ -187,7 +188,7 @@ function renderTabs() {
 function render() {
   status();
   const p = $('#panel');
-  const fn = { markers: tMarkers, dicts: tDicts, levels: tLevels, nn: tNN, replacements: tReplacements, apology: tApology, cases: tCases, quiz: tQuiz, texts: tTexts, testset: tTestset, accuracy: tAccuracy, sandbox: tSandbox, history: tHistory }[A.tab];
+  const fn = { markers: tMarkers, dicts: tDicts, levels: tLevels, nn: tNN, replacements: tReplacements, rewrite: tRewrite, apology: tApology, cases: tCases, quiz: tQuiz, texts: tTexts, testset: tTestset, accuracy: tAccuracy, sandbox: tSandbox, history: tHistory }[A.tab];
   p.innerHTML = '';
   fn(p);
 }
@@ -280,7 +281,7 @@ const dictRef = (key) => ({ get: () => A.draft.dict[key], set: (v) => { A.draft.
 function tMarkers(p) {
   p.innerHTML = `<h2>Маркеры</h2><p class="mini">Вес — сколько процентов риска добавляет маркер. Цвет подсветки — пастельный (светлая тема) и насыщенный (тёмная тема). Словари маркеров — на вкладке «Словари».</p>` +
     A.draft.markers.map((m, i) => `<div class="marker-block"><h3>${esc(m.icon)} ${esc(m.name)} <span class="mini">(id: ${esc(m.id)})</span></h3>
-      ${field('Название', `markers.${i}.name`)}${field('Коротко', `markers.${i}.short`)}${field('Вес (0–100)', `markers.${i}.weight`, 'number')}${field('Частота в кейсах', `markers.${i}.freq`)}
+      ${field('Название', `markers.${i}.name`)}${field('Коротко', `markers.${i}.short`)}${field('Вес (0–100)', `markers.${i}.weight`, 'number')}
       ${field('Цвет (светлая тема)', `markers.${i}.color`, 'color')}${field('Цвет (тёмная тема)', `markers.${i}.colorDark`, 'color')}${field('Значок', `markers.${i}.icon`)}
       ${field('Что не так', `markers.${i}.description`, 'textarea')}${field('Совет, как переписать', `markers.${i}.advice`, 'textarea')}
       <div class="row"><label for="rx${i}">Регулярные выражения (для продвинутых)</label><div><textarea id="rx${i}" data-path="markers.${i}.rx" data-type="textarea" data-lines rows="2">${esc((m.rx || []).join('\n'))}</textarea><div class="mini">По одному на строку. Ищутся в нормализованном тексте (строчные буквы, ё→е). Совпадение сразу засчитывает маркер.</div></div></div>
@@ -296,7 +297,9 @@ const DICTS = {
   attribution: { name: 'Шаблоны приписывания (регулярки)', cols: [['re', 'Регулярное выражение', 'textarea'], ['label', 'Пояснение']] },
   attributionVerbs: { name: 'Глаголы приписывания («не умеют…»)', plain: true },
   evaluative: { name: 'Оценочная лексика', cols: [['w', 'Слово или формы', 'text', 200], ['cat', 'Категория'], ['kind', 'Когда засчитывать', 'select', 0, [['always', 'всегда (про человека)'], ['ctx', 'только рядом с человеком'], ['gray', 'серая зона → «Возможно»']]], ['tip', 'Совет', 'textarea']] },
-  obscene: { name: 'Мат (только регулярки, слова в интерфейсе не показываются)', cols: [['re', 'Регулярное выражение', 'textarea'], ['cat', 'Категория']] },
+  obscene: { name: 'Мат и грубая лексика (регулярки по одному слову, слова в интерфейсе не показываются)', cols: [['re', 'Регулярное выражение', 'textarea'], ['cat', 'Категория (мат / грубая лексика)'], ['label', 'Пояснение']], help: 'Регулярка проверяется на каждом слове после нормализации: нижний регистр, ё→е, латиница и цифры-двойники заменены, звёздочки раскрыты. ^ и $ — начало и конец слова.' },
+  obsceneMasks: { name: 'Мат под звёздочками («п***ц»)', cols: [['re', 'Регулярка по слову со звёздочками', 'textarea'], ['form', 'Какое слово скрыто'], ['cat', 'Категория']], help: 'Для масок с тремя и больше звёздочками. Слово с одной-двумя звёздочками раскрывается автоматически.' },
+  hedges: { name: 'Оговорки («некоторые», «часть») — снимают обобщение', cols: [['w', 'Слово или фраза']] },
   irony: { name: 'Признаки иронии (регулярки)', cols: [['re', 'Регулярное выражение', 'textarea'], ['strength', 'Сила', 'select', 0, [['strong', 'сильный — вопрос сразу'], ['weak', 'слабый — нужен второй признак']]], ['label', 'Как назвать']] },
   unproven: { name: 'Формулы «факт без доказательств»', cols: [['w', 'Фраза'], ['re', 'или регулярка'], ['numeric', 'Про цифры', 'checkbox'], ['label', 'Пояснение']] },
   sourceWords: { name: 'Слова-источники (снимают «факт без доказательств»)', plain: true },
@@ -349,6 +352,37 @@ function tReplacements(p) {
     newItem: () => ({ from: '', to: [] }),
     bulk: { help: 'Строка вида «все женщины => некоторые женщины; мои знакомые».', parse: (l) => { const [a, b = ''] = l.split('=>'); return { from: a.trim(), to: b.split(';').map((x) => x.trim()).filter(Boolean) }; } }
   });
+}
+/* ---------------- 5б. Исправления ---------------- */
+function tRewrite(p) {
+  if (!A.draft.rewrite) A.draft.rewrite = { enabled: true, words: [], phrases: [], quantifiers: [], ironyDrop: [], predicate: {}, manual: {} };
+  const rw = A.draft.rewrite;
+  for (const k of ['words', 'phrases', 'quantifiers', 'ironyDrop']) if (!Array.isArray(rw[k])) rw[k] = [];
+  if (!rw.manual) rw.manual = {};
+  if (!rw.predicate) rw.predicate = {};
+  p.innerHTML = '<h2>Автоисправление «Безопасная версия»</h2><p class="mini">Сайт правит только то, что нашёл анализатор, и после каждой правки перепроверяет текст. Пустая замена — убрать слово (лишние запятые уберутся сами). Проверить правила можно во вкладке «Тестовая зона».</p>' +
+    field('Включено', 'rewrite.enabled', 'checkbox', { hint: 'показывать карточку «Безопасная версия»' });
+  bindFields(p);
+  const grid = (title, key, columns, help, newItem) => listEditor(p, { title, help, get: () => rw[key], set: (v) => { rw[key] = v; }, columns, newItem, filterable: true });
+  grid('Замены слов (мат, грубость)', 'words', [{ key: 're', label: 'Слово (регулярка: ^…$)', type: 'textarea' }, { key: 'to', label: 'Чем заменить (пусто — убрать)' }, { key: 'prev', label: 'Только после слова (регулярка)' }, { key: 'interj', label: 'Междометие', type: 'checkbox' }], 'Проверяется нормализованное слово: «Х*йня» → «хуйня». «Междометие» — не убирать после «ты», «эта» и т. п. (там это оскорбление).', () => ({ re: '', to: '' }));
+  grid('Готовые замены фраз', 'phrases', [{ key: 're', label: 'Фраза (регулярка)', type: 'textarea' }, { key: 'to', label: 'Чем заменить' }, { key: 'marker', label: 'Маркер', type: 'select', options: [['', 'любой'], ['generalization', 'обобщение'], ['irony', 'ирония'], ['evaluative', 'оценка'], ['unproven', 'факт']] }], 'Срабатывает, только если фраза пересекается с находкой этого маркера.', () => ({ re: '', to: '', marker: 'unproven' }));
+  grid('Кванторы', 'quantifiers', [{ key: 're', label: 'Квантор (регулярка)', type: 'textarea' }, { key: 'to', label: 'Чем заменить ($0 — само слово)' }], '«все» → «некоторые», «каждый» → «не $0». Пусто — убрать слово.', () => ({ re: '', to: '' }));
+  grid('Знаки шутки, которые можно убрать', 'ironyDrop', [{ key: 're', label: 'Регулярка', type: 'textarea' }], 'Скобки, «ахаха», насмешливые смайлы, «ну да, конечно».', () => ({ re: '' }));
+  const forms = [['ty', 'ты …'], ['vy', 'вы …'], ['sg', 'он/она …'], ['pl', 'они …']];
+  const cats = Object.keys(rw.predicate || {});
+  const box = document.createElement('div');
+  box.innerHTML = '<h3>Оценка-сказуемое → описание поступка</h3><p class="mini">«Ты дура» → «ты ошибаешься». По категории оценочного слова; пустая категория не исправляется автоматически. Формат: категория; ты-форма; вы-форма; он/она; они — по одной категории на строку.</p>' +
+    `<textarea id="rwPred" rows="6" style="width:100%">${esc(cats.map((k) => [k, ...forms.map(([f]) => rw.predicate[k][f] || '')].join('; ')).join('\n'))}</textarea>`;
+  p.appendChild(box);
+  $('#rwPred', box).addEventListener('change', (e) => {
+    const out = {};
+    for (const line of e.target.value.split('\n')) { const [k, ty, vy, sg, pl] = line.split(';').map((x) => (x || '').trim()); if (k) out[k] = { ty, vy, sg, pl }; }
+    rw.predicate = out; touch();
+  });
+  const mbox = document.createElement('div');
+  mbox.innerHTML = '<h3>Подсказки «Перепишите сами»</h3>' + ['generalization', 'irony', 'evaluative', 'unproven', 'sentence'].map((k) => field({ generalization: 'Обобщение', irony: 'Ирония', evaluative: 'Оценка', unproven: 'Факт без доказательств', sentence: 'Удалённое предложение' }[k], `rewrite.manual.${k}`, 'textarea')).join('');
+  p.appendChild(mbox);
+  bindFields(mbox);
 }
 /* ---------------- 6. Извинения ---------------- */
 function tApology(p) {

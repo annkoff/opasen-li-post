@@ -23,6 +23,8 @@ export function normalize(text) {
     if (c === 'ё') c = 'е';
     if (c === ' ' || c === '\t' || c === '\r') c = ' ';
     if (c === '“' || c === '”' || c === '„') c = '"';
+    // «х#йня», «бл$ть»: знак между буквами — это маска, как звёздочка
+    if ((c === '#' || c === '$' || c === '%') && /[а-яёa-z*]/i.test(src[i - 1] || '') && /[а-яёa-z#$%*]/i.test(src[i + 1] || '')) c = '*';
     chars.push({ c, i });
   }
   // шаг 2: латиница-двойник и цифры-двойники в смешанных словах
@@ -113,7 +115,7 @@ export function tokenize(normText) {
     // опечатка с удвоенной буквой: «дурры» → «дуры»
     const single = alts[0].norm.replace(/([а-я])\1/g, '$1');
     if (single !== alts[0].norm && single.length >= 3) alts.push({ norm: single, stem: stem(single) });
-    tokens.push({ idx: tokens.length, norm: alts[0].norm, stem: alts[0].stem, alts, ns: m.index, ne: m.index + w.length, sent, masked: w.includes('*') });
+    tokens.push({ idx: tokens.length, norm: alts[0].norm, stem: alts[0].stem, alts, ns: m.index, ne: m.index + w.length, sent, masked: w.includes('*'), raw: w });
   }
   sentences.push({ start: sentStart, end: normText.length });
   return { tokens, sentences };
@@ -173,6 +175,7 @@ export function compile(config) {
     person: compileList(d.personWords),
     evaluative: compileList(d.evaluative),
     obscene: compileList(d.obscene),
+    obsceneMasks: compileList(d.obsceneMasks),
     whitelist: compileList(d.whitelist),
     irony: compileList(d.irony),
     unproven: compileList(d.unproven),
@@ -181,6 +184,7 @@ export function compile(config) {
     neutral: compileList(d.neutralizers),
     condemn: compileList(d.condemnation),
     negations: compileList(d.negations),
+    hedges: compileList(d.hedges),
     replacements: compileList((config.replacements || []).map((r) => ({ ...r, w: r.from }))),
     markerRx: (config.markers || []).map((mk) => ({ id: mk.id, list: compileList((mk.rx || []).map((re) => ({ re }))) })),
     markers: Object.fromEntries((config.markers || []).map((mk) => [mk.id, mk]))
@@ -223,6 +227,25 @@ function findRegex(normText, list) {
   }
   return hits;
 }
+// мат: регулярки проверяются на каждом слове целиком (^…$) и на всех раскрытиях звёздочек;
+// маски вроде «п***ц» (больше двух звёздочек) — отдельным списком obsceneMasks по слову со звёздочками
+export function obsceneHit(tok, C) {
+  for (const a of tok.alts) {
+    for (const item of C.obscene) {
+      if (!item.re) continue;
+      item.re.lastIndex = 0;
+      if (item.re.test(a.norm)) return { entry: item.e, form: a.norm };
+    }
+  }
+  if (tok.masked && tok.raw) {
+    for (const item of C.obsceneMasks) {
+      if (!item.re) continue;
+      item.re.lastIndex = 0;
+      if (item.re.test(tok.raw)) return { entry: item.e, form: item.e.form || tok.raw, mask: true };
+    }
+  }
+  return null;
+}
 function sentOf(sentences, ns) {
   for (let i = 0; i < sentences.length; i++) if (ns < sentences[i].end) return i;
   return sentences.length - 1;
@@ -233,16 +256,16 @@ const covers = (hits, i) => hits.some((h) => h.i0 <= i && i <= h.i1);
 /* ------------------------------------------------------------------ *
  * 4. Анализ
  * ------------------------------------------------------------------ */
-const ADJ_END = /(ые|ие|ая|яя|ой|ый|ий|ое|ее|их|ых|ым|им|ую|юю|ими|ыми)$/;
+export const ADJ_END = /(ые|ие|ая|яя|ой|ый|ий|ое|ее|их|ых|ым|им|ую|юю|ими|ыми)$/;
 const PLURAL_END = /(ы|и|ые|ие|ам|ям|ами|ями|ах|ях|ов|ев|ей|ых|их|ым|им|ек|ок|ин|ан|ян|ен|ер)$/;
-const FUNC = new Set(['тут', 'там', 'все', 'уже', 'не', 'и', 'а', 'но', 'же', 'ли', 'бы', 'вообще', 'просто', 'совсем', 'очень', 'такие', 'такой', 'такая', 'как', 'ну', 'вот', 'еще', 'опять', 'снова', 'прямо', 'реально', 'конечно', 'это', 'то', 'для', 'по', 'в', 'на', 'у', 'с', 'со', 'до', 'от', 'из', 'за', 'к', 'о', 'об', 'что', 'чем', 'было', 'были', 'был', 'была', 'есть', 'будет', 'стали', 'стал', 'стала', 'слишком', 'пиздец']);
+export const FUNC = new Set(['тут', 'там', 'все', 'уже', 'не', 'и', 'а', 'но', 'же', 'ли', 'бы', 'вообще', 'просто', 'совсем', 'очень', 'такие', 'такой', 'такая', 'как', 'ну', 'вот', 'еще', 'опять', 'снова', 'прямо', 'реально', 'конечно', 'это', 'то', 'для', 'по', 'в', 'на', 'у', 'с', 'со', 'до', 'от', 'из', 'за', 'к', 'о', 'об', 'что', 'чем', 'было', 'были', 'был', 'была', 'есть', 'будет', 'стали', 'стал', 'стала', 'слишком', 'пиздец']);
 
-function spanOrig(norm, ns, ne) {
+export function spanOrig(norm, ns, ne) {
   const s = norm.map[ns] ?? 0;
   const e = (norm.map[Math.max(ns, ne - 1)] ?? s) + 1;
   return { start: s, end: e };
 }
-function tokSpan(norm, tokens, i0, i1) { return spanOrig(norm, tokens[i0].ns, tokens[i1].ne); }
+export function tokSpan(norm, tokens, i0, i1) { return spanOrig(norm, tokens[i0].ns, tokens[i1].ne); }
 function tokText(norm, tokens, i0, i1) { const sp = tokSpan(norm, tokens, i0, i1); return norm.source.slice(sp.start, sp.end); }
 const firstForm = (w) => String(w || '').split('|')[0].replace(/^=/, '').replace(/\*$/, '');
 
@@ -320,22 +343,30 @@ export function analyze(text, config, opts = {}) {
     const word = tokText(norm, tokens, h.i0, h.i1);
     const rule = `оценочное слово «${word}» (${h.entry.cat})` + (kind === 'ctx' && personCtx ? ' рядом с человеком' : '') + (reasons.length ? ` — ${reasons.join(', ')}` : '');
     evalFound.push(h);
-    add({ marker: 'evaluative', status, spans: [tokSpan(norm, tokens, h.i0, h.i1)], rule, tip: h.entry.tip || config.dict?.evaluativeCatTips?.[h.entry.cat] || '', alt: h.entry.alt, sent: s, i0: h.i0, i1: h.i1, word });
+    add({ marker: 'evaluative', status, spans: [tokSpan(norm, tokens, h.i0, h.i1)], rule, tip: h.entry.tip || config.dict?.evaluativeCatTips?.[h.entry.cat] || '', alt: h.entry.alt, cat: h.entry.cat, sent: s, i0: h.i0, i1: h.i1, word });
   }
-  // мат — только регулярки, слово в подсказке не выводим
-  for (const h of findRegex(nt, C.obscene)) {
-    if (findings.some((f) => f.marker === 'evaluative' && f.obscene && f.ns === h.ns)) continue;
-    const f = add({ marker: 'evaluative', status: 'found', spans: [spanOrig(norm, h.ns, h.ne)], rule: 'обсценная лексика (мат)', tip: config.dict?.evaluativeCatTips?.['мат'] || '', sent: sentOf(sentences, h.ns), obscene: true });
-    f.ns = h.ns;
+  // мат и грубая лексика — проверка каждого слова (и всех вариантов под звёздочками); слово в подсказке не выводим
+  for (const t of tokens) {
+    if (evalFound.some((h) => h.i0 <= t.idx && t.idx <= h.i1)) continue;
+    const hit = obsceneHit(t, C);
+    if (!hit) continue;
+    const cat = hit.entry.cat || 'мат';
+    add({ marker: 'evaluative', status: 'found', spans: [tokSpan(norm, tokens, t.idx, t.idx)], rule: cat === 'мат' ? 'обсценная лексика (мат)' + (t.masked || hit.mask ? ', даже под звёздочками' : '') : 'грубая лексика', tip: config.dict?.evaluativeCatTips?.[cat] || config.dict?.evaluativeCatTips?.['мат'] || '', sent: t.sent, obscene: true, cat, matched: hit.form, i0: t.idx, i1: t.idx });
   }
 
   /* ---------- Обобщение о группе ---------- */
   const genFound = new Set();
-  const pushGen = (status, spans, rule, tip, sent, key) => {
+  const pushGen = (status, spans, rule, tip, sent, key, type, extra) => {
     if (key && genFound.has(key)) return;
     if (key) genFound.add(key);
-    add({ marker: 'generalization', status, spans, rule, tip: tip || '', sent });
+    add({ marker: 'generalization', status, spans, rule, tip: tip || '', sent, type: type || '', ...(extra || {}) });
   };
+  // «не все», «не каждый», «не всегда» — это уже не обобщение
+  const negated = (q) => tokens[q.i0 - 1]?.norm === 'не' && tokens[q.i0 - 1].sent === q.sent;
+  const qLive = qHits.filter((q) => !negated(q));
+  const hedgeHits = findHits(tokens, C.hedges);
+  // «некоторые блогеры», «часть женщин», «мои знакомые мужчины»
+  const hedged = (g) => hedgeHits.some((h) => h.sent === g.sent && h.i1 < g.i0 && g.i0 - h.i1 <= 3);
   const gapOk = (from, to) => {
     // запятая или тире между квантором и группой рвут связь: «Ой, всё, феминистки…»
     if (from > 0 && to < tokens.length && /[,—–:;()]/.test(nt.slice(tokens[from - 1].ne, tokens[to].ns))) return false;
@@ -358,19 +389,20 @@ export function analyze(text, config, opts = {}) {
     if (neutral) continue;
     // квантор перед группой: «все блогеры», «каждая девушка», «типичная москвичка»
     let done = false;
-    for (const q of qHits) {
+    if (hedged(g)) continue;
+    for (const q of qLive) {
       if (q.sent !== s) continue;
       const qText = tokText(norm, tokens, q.i0, q.i1);
       const kind = q.entry.kind;
       if (kind === 'pre' && q.i1 < g.i0 && (g.i0 - q.i1 - 1) <= (sens ? 4 : 2) && gapOk(q.i1 + 1, g.i0)) {
-        pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), tokSpan(norm, tokens, g.i0, g.i1)], `группа «${gName}» + квантор «${qText}»`, '', s, key); done = true; break;
+        pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), tokSpan(norm, tokens, g.i0, g.i1)], `группа «${gName}» + квантор «${qText}»`, '', s, key, 'quant', { q: [q.i0, q.i1], g: [g.i0, g.i1] }); done = true; break;
       }
       // «блогеры все такие», «женщины всегда…», «мужики вечно…»
       if (q.i0 > g.i1 && (q.i0 - g.i1 - 1) <= (kind === 'adv' ? 3 : 1) && plural && (kind === 'adv' || q.i0 - g.i1 === 1)) {
-        pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1), tokSpan(norm, tokens, q.i0, q.i1)], `группа «${gName}» + квантор «${qText}»`, '', s, key); done = true; break;
+        pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1), tokSpan(norm, tokens, q.i0, q.i1)], `группа «${gName}» + квантор «${qText}»`, '', s, key, 'quant', { q: [q.i0, q.i1], g: [g.i0, g.i1] }); done = true; break;
       }
       if (sens && kind && Math.abs(q.i0 - g.i0) <= 6) {
-        pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), tokSpan(norm, tokens, g.i0, g.i1)], `чувствительная группа «${gName}» + квантор «${qText}»`, '', s, key); done = true; break;
+        pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), tokSpan(norm, tokens, g.i0, g.i1)], `чувствительная группа «${gName}» + квантор «${qText}»`, '', s, key, 'quant', { q: [q.i0, q.i1], g: [g.i0, g.i1] }); done = true; break;
       }
     }
     if (done) continue;
@@ -380,20 +412,20 @@ export function analyze(text, config, opts = {}) {
         if (v.sent !== s || v.i0 <= g.i1 || v.i0 - g.i1 > 4) continue;
         const between = tokens.slice(g.i1 + 1, v.i0).map((t) => t.norm);
         if (between.includes('не') || between.includes('только') || between.includes('лишь')) {
-          pushGen('found', [tokSpan(norm, tokens, g.i0, v.i1)], `группе «${gName}» приписано свойство («${tokText(norm, tokens, g.i1 + 1, v.i1)}»)`, '', s, key); done = true; break;
+          pushGen('found', [tokSpan(norm, tokens, g.i0, v.i1)], `группе «${gName}» приписано свойство («${tokText(norm, tokens, g.i1 + 1, v.i1)}»)`, '', s, key, 'attr', { g: [g.i0, g.i1] }); done = true; break;
         }
       }
       if (done) continue;
       // группа + оценка в одном предложении: «девушки тяжелее 55 кг — жирненькие»
       const ev = findings.find((f) => f.marker === 'evaluative' && f.sent === s && f.status === 'found' && !f.obscene);
-      if (ev && ev.i0 !== g.i0) {
-        pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1), ...ev.spans], `оценка «${ev.word}» приписана группе «${gName}»`, '', s, key); continue;
+      if (ev && ev.i0 !== g.i0 && (sens || /(ы|и|е)$/.test(tokens[g.i1].norm))) {
+        pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1), ...ev.spans], `оценка «${ev.word}» приписана группе «${gName}»`, '', s, key, 'evalgroup', { g: [g.i0, g.i1] }); continue;
       }
       // «Девушки — …», «Блогеры — это …» в начале предложения
       const sentText = nt.slice(sentences[s].start, sentences[s].end);
       const gFirst = tokens.findIndex((t) => t.sent === s);
       if (g.i0 - gFirst <= 1 && /\s[—–-]\s|\sэто\s/.test(sentText) && (inSent(attrVerbHits, s) || findings.some((f) => f.marker === 'evaluative' && f.sent === s))) {
-        pushGen('maybe', [tokSpan(norm, tokens, g.i0, g.i1)], `утверждение обо всей группе «${gName}»`, '', s, key);
+        pushGen('maybe', [tokSpan(norm, tokens, g.i0, g.i1)], `утверждение обо всей группе «${gName}»`, '', s, key, 'start', { g: [g.i0, g.i1] });
       }
     }
   }
@@ -402,19 +434,19 @@ export function analyze(text, config, opts = {}) {
     const s = f.sent;
     const sentText = nt.slice(sentences[s].start, sentences[s].end);
     if (/(^|[^а-я])((вы|они) все|все (вы|они))([^а-я]|$)/.test(sentText)) {
-      pushGen('found', [...f.spans], `оценка «${f.word}» обращена ко всем сразу («вы все»)`, '', s, 'pv' + s); continue;
+      pushGen('found', [...f.spans], `оценка «${f.word}» обращена ко всем сразу («вы все»)`, '', s, 'pv' + s, 'vyall'); continue;
     }
-    const q = qHits.find((h) => h.sent === s && h.entry.kind === 'pre' && h.i1 < f.i0 && f.i0 - h.i1 <= 2 && gapOk(h.i1 + 1, f.i0));
-    if (q) pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), ...f.spans], `квантор «${tokText(norm, tokens, q.i0, q.i1)}» + ярлык «${f.word}»`, '', s, 'qe' + f.i0);
+    const q = qLive.find((h) => h.sent === s && h.entry.kind === 'pre' && h.i1 < f.i0 && f.i0 - h.i1 <= 2 && gapOk(h.i1 + 1, f.i0));
+    if (q) pushGen('found', [tokSpan(norm, tokens, q.i0, q.i1), ...f.spans], `квантор «${tokText(norm, tokens, q.i0, q.i1)}» + ярлык «${f.word}»`, '', s, 'qe' + f.i0, 'quant', { q: [q.i0, q.i1] });
   }
   // фразы-насмешки, указывающие на группу («детский отдел»)
   for (const h of groupPhraseHits) {
-    pushGen('found', [tokSpan(norm, tokens, h.i0, h.i1)], h.entry.label || `насмешка над группой (${h.entry.cat})`, h.entry.tip, h.sent, 'p' + h.i0);
+    pushGen('found', [tokSpan(norm, tokens, h.i0, h.i1)], h.entry.label || `насмешка над группой (${h.entry.cat})`, h.entry.tip, h.sent, 'p' + h.i0, 'phrase');
   }
   // шаблоны приписывания: «такие, как вы», «кто …, тот …», «поют они как …»
   for (const h of findRegex(nt, C.attribution)) {
     const s = sentOf(sentences, h.ns);
-    pushGen('found', [spanOrig(norm, h.ns, h.ne)], `шаблон: ${h.entry.label || 'приписывание свойства группе'}`, h.entry.tip, s, 'a' + h.ns);
+    pushGen('found', [spanOrig(norm, h.ns, h.ne)], `шаблон: ${h.entry.label || 'приписывание свойства группе'}`, h.entry.tip, s, 'a' + h.ns, 'template');
   }
   // контекст «На что вы отвечаете?»: группа в вопросе + колкость в ответе
   if (opts.context) {
@@ -422,9 +454,10 @@ export function analyze(text, config, opts = {}) {
     const ct = tokenize(cn.text);
     const cg = findHits(ct.tokens, C.groups).concat(findHits(ct.tokens, C.groupPhrases));
     const second = tokens.some((t) => ['ты', 'вы', 'вам', 'тебе', 'тебя', 'вас', 'твой', 'ваш', 'иди', 'идите', 'сходи'].includes(t.norm));
-    if (cg.length && second && !findings.some((f) => f.marker === 'generalization') && (findings.some((f) => f.marker === 'evaluative'))) {
+    const irStrong = findRegex(nt, C.irony).some((h) => h.entry.strength === 'strong');
+    if (cg.length && (second || !groupHits.length) && !findings.some((f) => f.marker === 'generalization') && (findings.some((f) => f.marker === 'evaluative') || irStrong)) {
       const gname = cn.source.slice(cn.map[ct.tokens[cg[0].i0].ns], cn.map[ct.tokens[cg[0].i1].ne - 1] + 1);
-      pushGen('maybe', [], `ответ человеку из группы «${gname}» (из контекста) с оценкой`, '', 0, 'ctx');
+      pushGen('maybe', [], `ответ человеку из группы «${gname}» (из контекста) с оценкой`, '', 0, 'ctx', 'ctx');
     }
   }
 
@@ -464,7 +497,7 @@ export function analyze(text, config, opts = {}) {
     if (h.entry.numeric && inSent(productHits, h.sent) && !inSent(groupHits, h.sent)) continue;
     if (seenUn.has(h.sent + ':' + h.i0)) continue;
     seenUn.add(h.sent + ':' + h.i0);
-    add({ marker: 'unproven', status: 'found', spans: [tokSpan(norm, tokens, h.i0, h.i1)], rule: `категоричная формула «${tokText(norm, tokens, h.i0, h.i1)}» без источника`, tip: '', sent: h.sent });
+    add({ marker: 'unproven', status: 'found', spans: [tokSpan(norm, tokens, h.i0, h.i1)], rule: `категоричная формула «${tokText(norm, tokens, h.i0, h.i1)}» без источника`, tip: '', sent: h.sent, type: 'formula' });
   }
   for (const h of findRegex(nt, C.unproven)) add({ marker: 'unproven', status: 'found', spans: [spanOrig(norm, h.ns, h.ne)], rule: h.entry.label || 'категоричное утверждение без источника', sent: sentOf(sentences, h.ns) });
   // цифры и проценты о людях без источника
@@ -477,14 +510,14 @@ export function analyze(text, config, opts = {}) {
     const n = nums[0];
     let i1 = n.idx;
     if (tokens[i1 + 1] && tokens[i1 + 1].sent === s && /^(кг|процент|процентов|%|из)$/.test(tokens[i1 + 1].norm)) i1++;
-    add({ marker: 'unproven', status: 'found', spans: [tokSpan(norm, tokens, n.idx, i1)], rule: 'цифра о людях без источника', tip: '', sent: s });
+    add({ marker: 'unproven', status: 'found', spans: [tokSpan(norm, tokens, n.idx, i1)], rule: 'цифра о людях без источника', tip: '', sent: s, type: 'number' });
   }
 
   // утверждение о группе как о факте: «доказано, что женщины…»
   for (const f of findings.filter((x) => x.marker === 'unproven')) {
     const g = groupHits.find((h) => h.sent === f.sent && (PLURAL_END.test(tokens[h.i1].norm) || h.entry.sens));
-    if (!g || (!g.entry.sens && inSent(neutralHits, f.sent))) continue;
-    pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1)], `свойство группы «${tokText(norm, tokens, g.i0, g.i1)}» подано как факт`, '', f.sent, 'g' + g.i0);
+    if (!g || hedged(g) || (!g.entry.sens && inSent(neutralHits, f.sent))) continue;
+    pushGen('found', [tokSpan(norm, tokens, g.i0, g.i1)], `свойство группы «${tokText(norm, tokens, g.i0, g.i1)}» подано как факт`, '', f.sent, 'g' + g.i0, 'fact', { g: [g.i0, g.i1] });
   }
 
   /* ---------- Продвинутые регулярки из админки ---------- */
@@ -507,7 +540,10 @@ export function analyze(text, config, opts = {}) {
   for (const f of findings) if (f.status === 'maybe' && answers[f.id] === true) f.status = 'confirmed';
   for (const f of findings) if (f.status === 'maybe' && answers[f.id] === false) f.status = 'rejected';
 
-  return summarize(findings, config, { norm, tokens, sentences, ironySigns, ironyAsk, ironyAnswer, C, nn });
+  const res = summarize(findings, config, { norm, tokens, sentences, ironySigns, ironyAsk, ironyAnswer, C, nn });
+  // для автоисправления: токены и предложения (в JSON не попадают)
+  Object.defineProperty(res, 'internals', { value: { norm, tokens, sentences, C, personIdx: new Set(tokens.filter((t) => covers(personHits, t.idx) || covers(groupHits, t.idx)).map((t) => t.idx)) }, enumerable: false });
+  return res;
 }
 
 function summarize(findings, config, ctx) {
